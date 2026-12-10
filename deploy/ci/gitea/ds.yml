@@ -1,0 +1,37 @@
+# Repositório do DS (Gitea/Forgejo Actions): verificar pedidos e publicar a cada tag vX.Y.Z
+name: DS
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+
+jobs:
+  verificar:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm run build
+
+  publicar:
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: test "v$(node -p "require('./package.json').version")" = "${{ github.ref_name }}"
+      - run: npm ci && npm run publicar
+      - name: Copiar para ds.sted.ufma.br
+        env:
+          DS_DEPLOY_KEY: ${{ secrets.DS_DEPLOY_KEY }}
+          DS_DEPLOY_DESTINO: ${{ secrets.DS_DEPLOY_DESTINO }}
+        run: |
+          mkdir -p ~/.ssh && echo "$DS_DEPLOY_KEY" | tr -d '\r' > ~/.ssh/id_ds && chmod 600 ~/.ssh/id_ds
+          ssh-keyscan -H ds.sted.ufma.br >> ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -i ~/.ssh/id_ds" dist/ "$DS_DEPLOY_DESTINO"
+          curl -fsS https://ds.sted.ufma.br/versao.json

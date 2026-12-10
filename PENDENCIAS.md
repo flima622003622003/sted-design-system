@@ -1,0 +1,44 @@
+# Pendências do Design System STED
+
+Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data.
+
+## Decisões e pedidos (com você / infraestrutura)
+
+- [ ] **Servidor do site `ds.sted.ufma.br`**: pedido à infraestrutura (requisitos e nginx em `deploy/PUBLICACAO.md`).
+- [ ] **Servidor git local** para o repositório do DS: pedido à infraestrutura (`deploy/REPOSITORIO.md`).
+      Informar se será **GitLab** ou **Gitea/Forgejo** (define o formato dos pipelines de CI).
+- [ ] **Iniciar o git do DS localmente** com um primeiro commit, guardando o estado atual (aguarda sua autorização).
+- [ ] **Quem é quem** na governança: mantenedores, responsável pela marca, um revisor por sistema
+      (`GOVERNANCA.md`, fim do arquivo).
+- [ ] **Canal de avisos** das versões (grupo, e-mail, página no Docmost…).
+- [ ] **Versão da primeira publicação**: recomendação de sair como `1.0.0`.
+- [ ] **Docmost**: criar a página "Design System STED" com links para o style guide (sem copiar o conteúdo).
+- [ ] **Lista dos sistemas** que vão adotar o DS (nome, novo ou PrimeVue, equipe), para planejar a migração.
+
+## Técnicas (comigo, quando houver o que falta)
+
+- [ ] **Pipelines de CI**: rascunhos prontos em `deploy/ci/` (GitLab e Gitea), não testados num servidor real.
+      Ao saber o tipo do servidor: escolher o formato, cadastrar os segredos (`DS_DEPLOY_KEY`, `DS_DEPLOY_DESTINO`,
+      `BOT_TOKEN`), criar o usuário-robô e testar a primeira publicação e o primeiro pedido automático.
+- [ ] **Colocar o pipeline do sistema no sistema-modelo** (`D:\STED\sistema-modelo`), no formato escolhido.
+- [ ] **Publicar o sistema-modelo** no servidor git (`sted/sistema-modelo`) e trocar `<servidor-git>` no README
+      do modelo e no Guia de adoção.
+- [ ] **Usuário-robô** no servidor git (cria branch e pedido de mudança nos sistemas): pedir à infraestrutura.
+- [ ] **Testar o robô num sistema PrimeVue real** da STED (testado só num projeto mínimo de teste).
+- [ ] **Testar a configuração do nginx** no servidor real (comandos de conferência em `deploy/PUBLICACAO.md`).
+- [ ] **Logo da STED para fundo escuro**: não existe na pasta da marca; necessário antes de um tema escuro.
+- [ ] **Tema escuro**: preparado (`.dark`), mas sem cores definidas.
+- [ ] **Componentes ainda fora do DS** (o PrimeVue tem, os sistemas podem precisar): seletor de data, envio de
+      arquivo, editor de texto, árvore. Entram por pedido (Governança).
+- [ ] **Ponte PrimeVue com o pacote antigo** `@primevue/themes`: testada só com `@primeuix/themes` 3.1.
+- [ ] **Biblioteca do Figma**: atualizar as variáveis com os nomes semânticos dos tokens (`DESIGN.md` §8 e §9).
+
+## Concluído
+
+- [x] Fase 6: automação, parte local (2026-12-10): `versao.json`, robô `sted-atualizar` (testado em sistema
+      shadcn-vue e PrimeVue, preserva `// LOCAL:`), relatório `sted-migracao`, sistema-modelo
+      (`D:\STED\sistema-modelo`), todos os componentes no registry da STED, rascunhos de CI, seção Automação no guia.
+
+- [x] Fase 0 a 4: auditoria, fundação, componentes, modelos de tela, distribuição (aprovadas em 2026-12-10).
+- [x] Fase 5: governança (aprovada em 2026-12-10).
+- [x] Endereço do DS definido: `ds.sted.ufma.br` (2026-12-10).

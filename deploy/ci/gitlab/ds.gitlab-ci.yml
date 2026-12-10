@@ -1,0 +1,27 @@
+# Repositório do DS: verificar pedidos de mudança e publicar a cada tag vX.Y.Z
+image: node:20
+
+stages: [verificar, publicar]
+
+verificar:
+  stage: verificar
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - npm ci
+    - npm run build          # tokens + verificador de cores + tipos + build
+
+publicar:
+  stage: publicar
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  script:
+    - test "v$(node -p "require('./package.json').version")" = "$CI_COMMIT_TAG"   # tag = versão do package.json
+    - npm ci
+    - npm run publicar
+    - apt-get update -qq && apt-get install -y -qq rsync openssh-client
+    - eval "$(ssh-agent -s)" && echo "$DS_DEPLOY_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh && ssh-keyscan -H ds.sted.ufma.br >> ~/.ssh/known_hosts
+    - rsync -az --delete dist/ "$DS_DEPLOY_DESTINO"
+    - curl -fsS https://ds.sted.ufma.br/versao.json   # confere a versão publicada

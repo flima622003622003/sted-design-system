@@ -1,0 +1,22 @@
+// Menu do sistema de exemplo. "Sair" fica no menu da conta.
+import { CircleHelp, LayoutDashboard, Settings, Video } from '@lucide/vue'
+import type { NavGroup, SystemUser } from '@/components/sted/layout'
+
+export const base = '/exemplo/admin'
+
+export const adminGroups: NavGroup[] = [
+  {
+    items: [
+      { title: 'Administração', to: `${base}/administracao`, icon: Settings },
+      { title: 'Dashboard', to: `${base}/dashboard`, icon: LayoutDashboard },
+      { title: 'Tutoriais', to: `${base}/tutoriais`, icon: Video },
+      { title: 'Ajuda', to: `${base}/ajuda`, icon: CircleHelp },
+    ],
+  },
+]
+
+export const adminUser: SystemUser = {
+  name: 'Administrador STED',
+  email: 'admin.sted@ufma.br',
+  role: 'Administrador',
+}

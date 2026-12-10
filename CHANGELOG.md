@@ -1,0 +1,34 @@
+# Novidades do Design System STED
+
+Todas as mudanças do DS, da mais nova para a mais antiga. Regras de versão em **Governança**: CORREÇÃO não muda a
+forma de usar, MENOR acrescenta, MAIOR quebra algo e traz o passo a passo de troca.
+
+Para atualizar um sistema: `npx shadcn-vue@2.9.0 diff` mostra o que mudou;
+`npx shadcn-vue@2.9.0 add $DS/r/sted-<item>.json --overwrite` atualiza; `node scripts/sted-setup.mjs` registra a
+versão em `sted-ds.json`.
+
+## [0.1.0] - 2026-12-10
+
+Primeira versão, antes da publicação em `ds.sted.ufma.br`.
+
+### Fundamentos
+- Tokens de cor da STED no padrão do shadcn-vue (`primary`, `destructive`, `muted`…) e os extras `success`,
+  `warning`, `warning-strong` e `info`; contraste conferido (página Fundamentos).
+- Fonte Rawline (300 a 700, com itálico); raio padrão `0.625rem`.
+
+### Componentes
+- Formulários: Input, Textarea, Select, InputGroup, Field (com `FieldLabel required` e `FieldMessage` de erro,
+  sucesso, alerta e informação), Checkbox, RadioGroup, Switch, `PasswordInput`.
+- Dados e feedback: Table, `DataTable` (busca, ordenação, paginação), Badge, Alert, Tooltip, Toast.
+- Sobreposições e navegação: Dialog, AlertDialog, DropdownMenu, Breadcrumb, Tabs, Stepper.
+- Estrutura da tela: `AdminLayout` (menu lateral com logo do sistema e logo da STED), `PageHeader`, `StatCard`,
+  `StedLogo`.
+
+### Distribuição
+- Registry `sted-*` para instalar com a CLI do shadcn-vue; script `sted-setup` (fontes, logos, versão instalada);
+  verificador de cores fixas `sted-verificar`.
+- Ponte PrimeVue (`sted-primevue.ts`) para os sistemas atuais.
+- Automação: robô de atualização `sted-atualizar` (sistemas novos e PrimeVue), `versao.json` publicado,
+  relatório de migração `sted-migracao`, sistema-modelo para sistemas novos e rascunhos de CI (GitLab e Gitea).
+- Todos os componentes servidos pelo registry da STED (`sted-button`, `sted-card`…), com dependências calculadas.
+- Guia de adoção, Modelos de tela e Governança no style guide.

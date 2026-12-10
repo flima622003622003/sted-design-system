@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.vite
+
+# gerado por npm run registry
+registry/.build/
+public/r/
+public/primevue/
+registry.json
+
+# cache de ferramentas locais
+.impeccable/
+public/versao.json

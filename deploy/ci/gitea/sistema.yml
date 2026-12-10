@@ -1,0 +1,43 @@
+# Sistema STED (Gitea/Forgejo Actions): verificador de cores em todo pedido; atualização semanal do DS
+name: Design System STED
+on:
+  pull_request:
+  schedule:
+    - cron: '0 10 * * 1'   # segunda, 7h (horário de Brasília)
+  workflow_dispatch:
+
+jobs:
+  verificar-cores:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/sted-verificar.mjs
+
+  atualizar-ds:
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Atualizar e abrir pedido
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set +e; node scripts/sted-atualizar.mjs --verificar; codigo=$?; set -e
+          [ "$codigo" = "0" ] && { echo "DS em dia"; exit 0; }
+          [ "$codigo" != "10" ] && exit "$codigo"
+          npm ci
+          node scripts/sted-atualizar.mjs
+          versao=$(node -p "require('./sted-ds.json').versao")
+          ramo="ds/atualizar-$versao"; titulo="Design System STED $versao"
+          npm run build || titulo="WIP: $titulo (precisa de ajuste: build falhou)"
+          git config user.name "Robô DS STED"; git config user.email "robo-ds@sted.ufma.br"
+          git checkout -b "$ramo"
+          git add -A ':!sted-atualizacao.md'; git commit -m "$titulo"
+          git push "$(echo '${{ github.server_url }}' | sed "s#://#://robo:${BOT_TOKEN}@#")/${{ github.repository }}.git" "$ramo"
+          node -e "process.stdout.write(JSON.stringify({head:'$ramo',base:'$BASE',title:process.argv[1],body:require('fs').readFileSync('sted-atualizacao.md','utf8')}))" "$titulo" \
+            | curl -fsS -X POST -H "Authorization: token $BOT_TOKEN" -H "Content-Type: application/json" --data @- "$API/pulls"

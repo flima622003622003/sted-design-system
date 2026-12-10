@@ -1,0 +1,34 @@
+# Sistema STED: verificador de cores em todo pedido; atualização semanal do DS (agendamento em CI/CD → Schedules)
+image: node:20
+
+verificar-cores:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - node scripts/sted-verificar.mjs
+
+atualizar-ds:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - set +e; node scripts/sted-atualizar.mjs --verificar; codigo=$?; set -e
+    - if [ "$codigo" = "0" ]; then echo "DS em dia"; exit 0; fi
+    - if [ "$codigo" != "10" ]; then exit "$codigo"; fi
+    - npm ci
+    - node scripts/sted-atualizar.mjs
+    - versao=$(node -p "require('./sted-ds.json').versao")
+    - ramo="ds/atualizar-$versao"
+    - titulo="Design System STED $versao"
+    - npm run build || titulo="Draft: $titulo (precisa de ajuste: build falhou)"
+    - git config user.name "Robô DS STED" && git config user.email "robo-ds@sted.ufma.br"
+    - git checkout -b "$ramo"
+    - git add -A ':!sted-atualizacao.md' && git commit -m "$titulo"
+    # o push com estas opções já abre o pedido de mudança no GitLab
+    - git push "https://oauth2:${BOT_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$ramo"
+      -o merge_request.create -o merge_request.target="$CI_DEFAULT_BRANCH" -o merge_request.title="$titulo"
+    - |
+      # descrição do pedido = sted-atualizacao.md
+      iid=$(curl -fsS -H "PRIVATE-TOKEN: $BOT_TOKEN" "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests?source_branch=$ramo" | node -p "JSON.parse(require('fs').readFileSync(0))[0].iid")
+      node -e "process.stdout.write(JSON.stringify({description: require('fs').readFileSync('sted-atualizacao.md','utf8')}))" \
+        | curl -fsS -X PUT -H "PRIVATE-TOKEN: $BOT_TOKEN" -H "Content-Type: application/json" --data @- \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$iid"

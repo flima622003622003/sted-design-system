@@ -1,0 +1,11 @@
+/* Rawline: fonte institucional da STED (SIL Open Font License).
+   Pesos: 300, 400, 400 itálico, 500, 600, 700. */
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-400i.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rawline'; src: url('/fonts/rawline/rawline-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Pilha de fontes STED, para projetos sem Tailwind (ex.: sistemas em PrimeVue): body { font-family: var(--sted-font-sans); } */
+:root { --sted-font-sans: 'Rawline', 'Raleway', system-ui, sans-serif; }

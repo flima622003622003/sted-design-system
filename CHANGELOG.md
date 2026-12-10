@@ -20,6 +20,8 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Formulários: Input, Textarea, Select, InputGroup, Field (com `FieldLabel required` e `FieldMessage` de erro,
   sucesso, alerta e informação), Checkbox, RadioGroup, Switch, `PasswordInput`.
 - Dados e feedback: Table, `DataTable` (busca, ordenação, paginação), Badge, Alert, Tooltip, Toast.
+- Novos: `FileUpload` (envio de arquivo), `DatePicker` (seletor de data), `TextEditor` (editor de texto),
+  `Tree` (árvore). Fundamentos → Ícones: biblioteca Lucide, tamanhos, ícones padrão e tabela PrimeIcons → Lucide.
 - Sobreposições e navegação: Dialog, AlertDialog, DropdownMenu, Breadcrumb, Tabs, Stepper.
 - Estrutura da tela: `AdminLayout` (menu lateral com logo do sistema e logo da STED), `PageHeader`, `StatCard`,
   `StedLogo`.

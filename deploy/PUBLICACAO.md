@@ -58,7 +58,7 @@ rsync -av --delete dist/ usuario@servidor:/var/www/ds.sted.ufma.br/
 
 ```bash
 curl -I https://ds.sted.ufma.br/styleguide                  # 200, text/html
-curl -I https://ds.sted.ufma.br/styleguide/guia             # 200 (regra de rotas funcionando)
+curl -I https://ds.sted.ufma.br/styleguide/comecar             # 200 (regra de rotas funcionando)
 curl -I https://ds.sted.ufma.br/r/sted-base.json            # 200, application/json
 curl -I https://ds.sted.ufma.br/primevue/sted-primevue.ts   # 200, text/plain
 curl -I https://ds.sted.ufma.br/fonts/rawline/rawline-400.woff2   # 200, font/woff2

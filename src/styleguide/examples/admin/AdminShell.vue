@@ -43,7 +43,7 @@ const crumbs = computed(() => (route.meta.crumbs as Crumb[] | undefined) ?? [])
     </template>
     <template #topbar>
       <Button variant="ghost" size="sm" as-child>
-        <RouterLink to="/styleguide/exemplos"><ArrowLeft /> Voltar aos modelos</RouterLink>
+        <RouterLink to="/styleguide/padroes"><ArrowLeft /> Voltar aos modelos</RouterLink>
       </Button>
     </template>
     <RouterView />

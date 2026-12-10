@@ -75,7 +75,7 @@ Próximo: Fase 3 (modelos de tela).
 
 ### Fase 3: Modelos de tela (`prompts/3-nova-pagina.md`) ✅
 Objetivo: testar o DS montando telas reais e extrair **padrões que servem a qualquer sistema STED** (novo ou em
-migração). O conteúdo veio do Figma do piloto, mas os modelos são genéricos: `/styleguide/exemplos` lista os
+migração). O conteúdo veio do Figma do piloto, mas os modelos são genéricos: `/styleguide/padroes` lista os
 modelos (início com atalhos, lista com cadastro, lista com filtro + edição, painel) e os padrões de comportamento.
 O "Sistema de exemplo" (`/exemplo/admin`, dados fictícios de TCC) fica só no style guide, fora do pacote.
 Resultado no DS: `PasswordInput`; `FieldLabel required` (decisão 2026-12-10); `logo` por sistema no AppSidebar
@@ -96,7 +96,7 @@ Resultado no DS: `PasswordInput`; `FieldLabel required` (decisão 2026-12-10); `
    PrimeVue → DS, checklist por tela, como atualizar, itens do registry.
 Publicação: **servidor próprio da STED em `ds.sted.ufma.br`** (decisão 2026-12-10; criação solicitada à infra).
 `npm run publicar` gera `dist/` apontando para produção; requisitos, nginx e conferência em `deploy/PUBLICACAO.md`.
-O `MIGRACAO.md` aparece no style guide em **Guia de adoção** (`/styleguide/guia`), renderizado do próprio arquivo
+O `MIGRACAO.md` aparece no style guide em **Guia de adoção** (`/styleguide/comecar`), renderizado do próprio arquivo
 (fonte única), com `$DS` trocado pelo endereço onde o style guide está publicado.
 
 ### Fase 5: Governança ✅ aguardando aprovação

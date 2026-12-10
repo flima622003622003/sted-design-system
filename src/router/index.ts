@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StyleguideLayout from '@/styleguide/StyleguideLayout.vue'
+import { enderecoDaAncora } from '@/styleguide/guia'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -23,7 +24,11 @@ export const router = createRouter({
       path: '/styleguide',
       component: StyleguideLayout,
       children: [
-        { path: '', name: 'fundamentos', component: () => import('@/styleguide/FoundationsPage.vue') },
+        { path: '', name: 'inicio', component: () => import('@/styleguide/HomePage.vue') },
+        // Começar: o Guia de adoção (MIGRACAO.md) em páginas curtas (src/styleguide/guia.ts)
+        { path: 'comecar/:pagina?', name: 'comecar', component: () => import('@/styleguide/DocumentPage.vue'), props: { documento: 'guia' } },
+        { path: 'fundamentos', name: 'fundamentos', component: () => import('@/styleguide/FoundationsPage.vue') },
+        { path: 'fundamentos/icones', name: 'icones', component: () => import('@/styleguide/IconsPage.vue') },
         // Componentes: adicionados pelo Prompt 2 (uma rota por componente)
         { path: 'componentes/input', name: 'input', component: () => import('@/styleguide/components/InputPage.vue') },
         { path: 'componentes/textarea', name: 'textarea', component: () => import('@/styleguide/components/TextareaPage.vue') },
@@ -34,13 +39,21 @@ export const router = createRouter({
         { path: 'componentes/sobreposicoes', name: 'sobreposicoes', component: () => import('@/styleguide/components/OverlaysPage.vue') },
         { path: 'componentes/navegacao', name: 'navegacao', component: () => import('@/styleguide/components/NavigationPage.vue') },
         { path: 'componentes/layout', name: 'layout', component: () => import('@/styleguide/components/LayoutPage.vue') },
-        { path: 'guia', name: 'guia', component: () => import('@/styleguide/DocumentPage.vue'), props: { documento: 'guia' } },
-        { path: 'governanca', name: 'governanca', component: () => import('@/styleguide/DocumentPage.vue'), props: { documento: 'governanca' } },
+        // Páginas no formato com abas (Uso · Estilo · Código · Acessibilidade, src/styleguide/doc/ComponentDoc.vue)
+        { path: 'componentes/envio-de-arquivo', name: 'envio-de-arquivo', component: () => import('@/styleguide/components/FileUploadPage.vue') },
+        { path: 'componentes/data', name: 'data', component: () => import('@/styleguide/components/DatePickerPage.vue') },
+        { path: 'componentes/editor-de-texto', name: 'editor-de-texto', component: () => import('@/styleguide/components/TextEditorPage.vue') },
+        { path: 'componentes/arvore', name: 'arvore', component: () => import('@/styleguide/components/TreePage.vue') },
+        { path: 'padroes', name: 'padroes', component: () => import('@/styleguide/ScreensPage.vue') },
+        { path: 'contribuir', name: 'contribuir', component: () => import('@/styleguide/DocumentPage.vue'), props: { documento: 'governanca' } },
         { path: 'novidades', name: 'novidades', component: () => import('@/styleguide/DocumentPage.vue'), props: { documento: 'novidades' } },
-        { path: 'exemplos', name: 'exemplos', component: () => import('@/styleguide/ScreensPage.vue') },
-        { path: 'telas', redirect: '/styleguide/exemplos' },
+        // Endereços antigos (links já enviados às equipes continuam funcionando)
+        { path: 'guia', redirect: (to) => enderecoDaAncora(to.hash) ?? '/styleguide/comecar' },
+        { path: 'governanca', redirect: (to) => ({ path: '/styleguide/contribuir', hash: to.hash }) },
+        { path: 'exemplos', redirect: '/styleguide/padroes' },
+        { path: 'telas', redirect: '/styleguide/padroes' },
       ],
     },
   ],
-  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 24, behavior: 'smooth' } : { top: 0 }),
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 80, behavior: 'smooth' } : { top: 0 }),
 })

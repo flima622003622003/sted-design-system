@@ -118,6 +118,13 @@ const items = [
   composicao('form', 'Composições de formulário', 'PasswordInput (senha com mostrar/ocultar).'),
   composicao('brand', 'Marca STED', 'StedLogo (logo horizontal STED/UFMA). Requer public/brand (node scripts/sted-setup.mjs).', [url('sted-setup')]),
   composicao('layout', 'Estrutura da tela', 'AdminLayout, AppSidebar, PageHeader e StatCard.'),
+  composicao('file-upload', 'Envio de arquivo', 'FileUpload: arrastar e soltar, validação de tipo/tamanho/quantidade e estado de cada envio.'),
+  composicao('date-picker', 'Seletor de data', 'DatePicker: digitação dd/mm/aaaa + calendário, pt-BR, v-model em ISO.'),
+  // o Tiptap exige @tiptap/pm instalado, mas o código não o importa direto
+  ((item) => ({ ...item, dependencies: [...item.dependencies, ver('@tiptap/pm')].sort() }))(
+    composicao('text-editor', 'Editor de texto', 'TextEditor (Tiptap): negrito, itálico, sublinhado, títulos, listas, citação e link.'),
+  ),
+  composicao('tree', 'Árvore', 'Tree (Reka UI): hierarquia com seleção única ou múltipla e navegação por teclado.'),
   {
     name: 'sted-atualizar',
     type: 'registry:file',
@@ -164,7 +171,7 @@ const items = [
     registryDependencies: [
       ...['sted-theme', 'sted-fonts', 'sted-setup', 'sted-verificar', 'sted-atualizar', 'sted-migracao'].map(url),
       ...uiFolders.map((f) => url(`sted-${f}`)),
-      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout'].map(url),
+      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout', 'sted-file-upload', 'sted-date-picker', 'sted-text-editor', 'sted-tree'].map(url),
     ],
   },
 ]

@@ -56,7 +56,7 @@ const usageHeader = `<PageHeader title="Modelos de documento" description="Estru
       <CardContent class="flex flex-col gap-4">
         <div>
           <Button as-child>
-            <RouterLink to="/styleguide/exemplos">Ver nos modelos de tela <ArrowRight /></RouterLink>
+            <RouterLink to="/styleguide/padroes">Ver nos modelos de tela <ArrowRight /></RouterLink>
           </Button>
         </div>
         <pre class="overflow-x-auto rounded-md bg-muted p-4 font-mono text-sm"><code>{{ usageLayout }}</code></pre>

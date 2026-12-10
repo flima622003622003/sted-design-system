@@ -1,67 +1,120 @@
-// Navegação do style guide. O Prompt 2 adiciona cada componente novo na seção "Componentes".
+// Navegação do style guide: áreas no menu superior; cada área tem o seu menu lateral.
+// Componente novo: adicione o item na área "Componentes" (e a rota em src/router/index.ts).
+import { paginasGuia } from './guia'
+
 export interface NavItem {
   name: string
   href: string
 }
 
 export interface NavSection {
-  title: string
+  title?: string
   items: NavItem[]
 }
 
-export const navigation: NavSection[] = [
+export interface NavArea {
+  name: string
+  /** página de entrada da área */
+  href: string
+  /** começos de endereço que pertencem à área */
+  prefixos: string[]
+  sections: NavSection[]
+}
+
+export const areas: NavArea[] = [
   {
-    // Conteúdo do MIGRACAO.md (as âncoras seguem os títulos do arquivo)
-    title: 'Guia de adoção',
-    items: [
-      { name: 'Como adotar o DS', href: '/styleguide/guia' },
-      { name: 'Como funciona o DS', href: '/styleguide/guia#como-funciona-o-ds-comece-por-aqui' },
-      { name: 'Sistema novo', href: '/styleguide/guia#a-sistema-novo' },
-      { name: 'Sistema existente (PrimeVue)', href: '/styleguide/guia#b-sistema-existente-primevue' },
-      { name: 'Equivalências PrimeVue', href: '/styleguide/guia#equivalências-primevue--design-system-sted' },
-      { name: 'Checklist por tela', href: '/styleguide/guia#checklist-por-tela-migrada' },
-      { name: 'Tokens: como usar no código', href: '/styleguide/guia#tokens-como-usar-no-código' },
-      { name: 'Atualizar o DS num sistema', href: '/styleguide/guia#atualizar-o-design-system-num-sistema' },
-      { name: 'Automação', href: '/styleguide/guia#automação' },
+    name: 'Começar',
+    href: '/styleguide/comecar',
+    prefixos: ['/styleguide/comecar'],
+    sections: [
+      {
+        items: paginasGuia.map((p) => ({ name: p.titulo, href: `/styleguide/comecar${p.slug ? `/${p.slug}` : ''}` })),
+      },
     ],
   },
   {
-    title: 'Governança',
-    items: [
-      { name: 'Como o DS evolui', href: '/styleguide/governanca' },
-      { name: 'Como pedir uma mudança', href: '/styleguide/governanca#pedidos' },
-      { name: 'Versões', href: '/styleguide/governanca#versões' },
-      { name: 'Novidades', href: '/styleguide/novidades' },
+    name: 'Fundamentos',
+    href: '/styleguide/fundamentos',
+    prefixos: ['/styleguide/fundamentos'],
+    sections: [
+      {
+        items: [
+          { name: 'Visão geral', href: '/styleguide/fundamentos' },
+          { name: 'Cores', href: '/styleguide/fundamentos#cores' },
+          { name: 'Contraste', href: '/styleguide/fundamentos#contraste' },
+          { name: 'Tipografia', href: '/styleguide/fundamentos#tipografia' },
+          { name: 'Raio', href: '/styleguide/fundamentos#raio' },
+          { name: 'Ícones', href: '/styleguide/fundamentos/icones' },
+          { name: 'Componentes base', href: '/styleguide/fundamentos#componentes' },
+        ],
+      },
     ],
   },
   {
-    title: 'Fundamentos',
-    items: [
-      { name: 'Visão geral', href: '/styleguide' },
-      { name: 'Cores', href: '/styleguide#cores' },
-      { name: 'Contraste', href: '/styleguide#contraste' },
-      { name: 'Tipografia', href: '/styleguide#tipografia' },
-      { name: 'Raio', href: '/styleguide#raio' },
-      { name: 'Componentes base', href: '/styleguide#componentes' },
+    name: 'Componentes',
+    href: '/styleguide/componentes/input',
+    prefixos: ['/styleguide/componentes'],
+    sections: [
+      {
+        title: 'Formulários',
+        items: [
+          { name: 'Input e validação', href: '/styleguide/componentes/input' },
+          { name: 'Textarea', href: '/styleguide/componentes/textarea' },
+          { name: 'Select', href: '/styleguide/componentes/select' },
+          { name: 'Checkbox, Radio e Switch', href: '/styleguide/componentes/escolhas' },
+          { name: 'Seletor de data', href: '/styleguide/componentes/data' },
+          { name: 'Envio de arquivo', href: '/styleguide/componentes/envio-de-arquivo' },
+          { name: 'Editor de texto', href: '/styleguide/componentes/editor-de-texto' },
+        ],
+      },
+      {
+        title: 'Dados e mensagens',
+        items: [
+          { name: 'Tabela', href: '/styleguide/componentes/tabela' },
+          { name: 'Badge, Alert, Tooltip e Toast', href: '/styleguide/componentes/feedback' },
+        ],
+      },
+      {
+        title: 'Navegação e estrutura',
+        items: [
+          { name: 'Dialog e DropdownMenu', href: '/styleguide/componentes/sobreposicoes' },
+          { name: 'Breadcrumb, Tabs e Stepper', href: '/styleguide/componentes/navegacao' },
+          { name: 'Árvore', href: '/styleguide/componentes/arvore' },
+          { name: 'Estrutura da tela', href: '/styleguide/componentes/layout' },
+        ],
+      },
     ],
   },
   {
-    title: 'Componentes',
-    items: [
-      // Adicionados pelo Prompt 2
-      { name: 'Input e validação', href: '/styleguide/componentes/input' },
-      { name: 'Textarea', href: '/styleguide/componentes/textarea' },
-      { name: 'Select', href: '/styleguide/componentes/select' },
-      { name: 'Checkbox, Radio e Switch', href: '/styleguide/componentes/escolhas' },
-      { name: 'Tabela', href: '/styleguide/componentes/tabela' },
-      { name: 'Badge, Alert, Tooltip e Toast', href: '/styleguide/componentes/feedback' },
-      { name: 'Dialog e DropdownMenu', href: '/styleguide/componentes/sobreposicoes' },
-      { name: 'Breadcrumb, Tabs e Stepper', href: '/styleguide/componentes/navegacao' },
-      { name: 'Estrutura da tela', href: '/styleguide/componentes/layout' },
+    name: 'Padrões',
+    href: '/styleguide/padroes',
+    prefixos: ['/styleguide/padroes'],
+    sections: [{ items: [{ name: 'Modelos de tela', href: '/styleguide/padroes' }] }],
+  },
+  {
+    name: 'Contribuir',
+    href: '/styleguide/contribuir',
+    prefixos: ['/styleguide/contribuir'],
+    sections: [
+      {
+        items: [
+          { name: 'Como o DS evolui', href: '/styleguide/contribuir' },
+          { name: 'Papéis', href: '/styleguide/contribuir#papéis' },
+          { name: 'Como pedir uma mudança', href: '/styleguide/contribuir#pedidos' },
+          { name: 'Fluxo de uma mudança', href: '/styleguide/contribuir#fluxo-de-uma-mudança' },
+          { name: 'Versões', href: '/styleguide/contribuir#versões' },
+          { name: 'Regras para as equipes', href: '/styleguide/contribuir#regras-para-as-equipes-dos-sistemas' },
+          { name: 'Quem é quem', href: '/styleguide/contribuir#quem-é-quem' },
+        ],
+      },
     ],
   },
   {
-    title: 'Exemplos',
-    items: [{ name: 'Modelos de tela', href: '/styleguide/exemplos' }],
+    name: 'Novidades',
+    href: '/styleguide/novidades',
+    prefixos: ['/styleguide/novidades'],
+    sections: [{ items: [{ name: 'Todas as versões', href: '/styleguide/novidades' }] }],
   },
 ]
+
+export const areaDoEndereco = (path: string) => areas.find((a) => a.prefixos.some((p) => path.startsWith(p)))

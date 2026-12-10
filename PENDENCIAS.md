@@ -28,13 +28,29 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Testar a configuração do nginx** no servidor real (comandos de conferência em `deploy/PUBLICACAO.md`).
 - [ ] **Logo da STED para fundo escuro**: não existe na pasta da marca; necessário antes de um tema escuro.
 - [ ] **Tema escuro**: preparado (`.dark`), mas sem cores definidas.
-- [ ] **Componentes ainda fora do DS** (o PrimeVue tem, os sistemas podem precisar): seletor de data, envio de
-      arquivo, editor de texto, árvore. Entram por pedido (Governança).
+- [ ] **Componentes ainda fora do DS** (o PrimeVue tem, os sistemas podem precisar): AutoComplete, MultiSelect,
+      seletor de hora, período num campo só (DateRange). Entram por pedido (Governança).
+- [ ] **Testar FileUpload, DatePicker, TextEditor e Tree num sistema real** (leitor de tela NVDA incluso) antes de
+      mudar o status de “Novo” para “Estável”.
+- [ ] **Sanitização do HTML do TextEditor**: definir a biblioteca padrão no servidor (por linguagem dos backends).
 - [ ] **Ponte PrimeVue com o pacote antigo** `@primevue/themes`: testada só com `@primeuix/themes` 3.1.
 - [ ] **Biblioteca do Figma**: atualizar as variáveis com os nomes semânticos dos tokens (`DESIGN.md` §8 e §9).
 
+## Fase 7: apresentação no estilo do Carbon (em andamento)
+
+- [x] Etapa 1 (2026-12-10): página Início, menu superior por área (Começar, Fundamentos, Componentes, Padrões,
+      Contribuir, Novidades), menu lateral por área, guia dividido em 7 páginas com Anterior/Próxima,
+      endereços antigos redirecionados (`/styleguide/guia#…`, `/governanca`, `/exemplos`).
+- [ ] Etapa 2: modelo de página de componente com abas Uso · Estilo · Código · Acessibilidade (piloto: Botão).
+- [ ] Etapa 3: demais componentes no modelo, um por página; catálogo com miniatura e status.
+- [ ] Etapa 4: Padrões (formulário, lista com filtro, erro, tela vazia, confirmação…).
+- [ ] Etapa 5: busca (Ctrl+K).
+- [ ] Menu do style guide em telas pequenas (celular): hoje o menu lateral some abaixo de 1024 px.
+
 ## Concluído
 
+- [x] Componentes novos (2026-12-10): FileUpload, DatePicker, TextEditor, Tree, com página no formato de abas;
+      Fundamentos → Ícones (Lucide, ícones padrão, PrimeIcons → Lucide).
 - [x] Fase 6: automação, parte local (2026-12-10): `versao.json`, robô `sted-atualizar` (testado em sistema
       shadcn-vue e PrimeVue, preserva `// LOCAL:`), relatório `sted-migracao`, sistema-modelo
       (`D:\STED\sistema-modelo`), todos os componentes no registry da STED, rascunhos de CI, seção Automação no guia.

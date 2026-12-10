@@ -9,7 +9,7 @@ Para a equipe que mantém os sistemas da STED. Há dois caminhos:
 
 O design system fica publicado no servidor da STED, no endereço **`$DS`**. Ele serve o style guide, o registry
 (`$DS/r/*.json`) e os arquivos soltos (`$DS/primevue/*`). Consulte o style guide (`$DS/styleguide`) para ver cada
-componente, quando usar e as regras de acessibilidade, e `$DS/styleguide/exemplos` para os modelos de tela.
+componente, quando usar e as regras de acessibilidade, e `$DS/styleguide/padroes` para os modelos de tela.
 
 ---
 
@@ -254,7 +254,7 @@ function abrirPerfil() { /* ir para o perfil */ }
 </template>
 ```
 
-Cada tela começa com `PageHeader` (é o único `h1`). Siga os modelos em `$DS/styleguide/exemplos`.
+Cada tela começa com `PageHeader` (é o único `h1`). Siga os modelos em `$DS/styleguide/padroes`.
 
 ### 6. Conferir
 
@@ -326,7 +326,7 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 2. **Migrar a estrutura da tela primeiro**: troque o layout atual (menu e barra superior) pelo `AdminLayout`. É a
    mudança de maior efeito visual e não mexe nas telas.
 3. **Migrar as telas**, começando pelas mais usadas ou pelas que já precisam de manutenção. Para cada tela, use o
-   modelo de tela correspondente em `$DS/styleguide/exemplos` e a tabela de equivalências abaixo.
+   modelo de tela correspondente em `$DS/styleguide/padroes` e a tabela de equivalências abaixo.
 4. **Remover o PrimeVue** quando nenhuma tela usar mais seus componentes (`grep -r "primevue" src`).
 
 #### Equivalências PrimeVue → design system STED
@@ -357,8 +357,13 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `Menu` lateral / `PanelMenu` | `AdminLayout` (`AppSidebar`) | |
 | `ProgressSpinner` | `Spinner` | |
 | `Skeleton` | `Skeleton` | |
+| `DatePicker` / `Calendar` | `DatePicker` (`components/sted/date-picker`) | `v-model` em texto ISO (`'2026-03-02'`), não `Date`; rótulo com `aria-labelledby` |
+| `FileUpload` | `FileUpload` (`components/sted/file-upload`) | não envia sozinho: o sistema envia e grava `status`/`progresso` em cada item |
+| `Editor` (Quill) | `TextEditor` (`components/sted/text-editor`) | HTML no `v-model`; sanitize antes de exibir |
+| `Tree` | `Tree` (`components/sted/tree`) | nós `{ id, rotulo, filhos }`; `v-model` com ids |
+| PrimeIcons (`pi pi-*`) | Lucide (`@lucide/vue`) | tabela completa em Fundamentos → Ícones |
 
-Componentes PrimeVue sem equivalente no DS (por exemplo `Calendar`/`DatePicker`, `FileUpload`, `Editor`, `Tree`):
+Componentes PrimeVue sem equivalente no DS (por exemplo `AutoComplete`, `MultiSelect`, `InputMask`, `Chart`):
 mantenha o PrimeVue com a ponte e peça a inclusão no DS (ver Governança). Não crie uma versão local.
 
 #### Checklist por tela migrada

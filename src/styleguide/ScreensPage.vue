@@ -46,7 +46,7 @@ const padroes = [
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-10 px-10 py-10">
     <header class="flex flex-col gap-2">
-      <p class="text-sm text-muted-foreground">Exemplos</p>
+      <p class="text-sm text-muted-foreground">Padrões</p>
       <h1 class="text-3xl font-semibold tracking-tight">Modelos de tela</h1>
       <p class="max-w-3xl text-muted-foreground">
         Padrões de tela montados só com o design system, para usar em <strong class="text-foreground">qualquer sistema

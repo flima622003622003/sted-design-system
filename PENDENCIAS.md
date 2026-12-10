@@ -28,10 +28,10 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Testar a configuração do nginx** no servidor real (comandos de conferência em `deploy/PUBLICACAO.md`).
 - [ ] **Logo da STED para fundo escuro**: não existe na pasta da marca; necessário antes de um tema escuro.
 - [ ] **Tema escuro**: preparado (`.dark`), mas sem cores definidas.
-- [ ] **Componentes de prioridade média**: gráficos, seletor de hora, período num campo só, grupo de botões de
-      alternância, paleta de busca (Ctrl+K). Baixa: slider, carrossel, menu de contexto, barra de menus.
-- [ ] **Páginas próprias para componentes já instalados**: Botão, Card, Avatar, Sheet, Popover, Pagination, Skeleton,
-      Spinner, Separator, Label, Calendar (etapa 3 da Fase 7).
+- [ ] **Componentes de prioridade baixa**: slider, carrossel, menu de contexto, barra de menus (entram por pedido).
+- [ ] **Figma**: atualizar as variáveis `chart-1…5` para a nova paleta (#B03A52, #257DE0, #F47230, #00B894, #6A4CE2).
+- [ ] **Tema escuro dos gráficos**: validar a paleta contra a superfície escura quando o tema escuro sair (v0.2).
+- [ ] **Busca rápida no sistema-modelo**: ligar `CommandPalette` ao menu do SistemaLayout.
 - [ ] **Busca no servidor no MultiSelect** (hoje só lista na tela).
 - [ ] **Sistemas já instalados**: envolver o App.vue com `StedConfig` (o robô de atualização não mexe no App.vue).
 - [ ] **Testar FileUpload, DatePicker, TextEditor e Tree num sistema real** (leitor de tela NVDA incluso) antes de
@@ -53,6 +53,8 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Concluído
 
+- [x] Prioridade média (2026-12-10): gráficos, período, hora, grupo de alternância, busca rápida; páginas de Botão, Card,
+      Avatar, Sheet/Popover, Paginação, Carregamento, Calendário, Rótulo/separador.
 - [x] Prioridade alta (2026-12-10): MaskedInput, Autocomplete, MultiSelect, NumberField, Progress, Accordion, Empty,
       StedConfig (pt-BR para leitor de tela).
 - [x] Componentes novos (2026-12-10): FileUpload, DatePicker, TextEditor, Tree, com página no formato de abas;

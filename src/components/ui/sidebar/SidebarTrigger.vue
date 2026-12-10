@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// STED: textos para leitor de tela em português.
 import type { HTMLAttributes } from "vue"
 import { PanelLeft } from "@lucide/vue"
 import { cn } from "@/lib/utils"
@@ -22,6 +23,6 @@ const { toggleSidebar } = useSidebar()
     @click="toggleSidebar"
   >
     <PanelLeft />
-    <span class="sr-only">Toggle Sidebar</span>
+    <span class="sr-only">Mostrar ou esconder o menu</span>
   </Button>
 </template>

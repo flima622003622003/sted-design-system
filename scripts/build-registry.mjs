@@ -122,11 +122,13 @@ const items = [
   composicao('masked-input', 'Campo com máscara', 'MaskedInput: CPF, CNPJ, telefone, CEP ou padrão próprio; validarCpf e validarCnpj.'),
   composicao('autocomplete', 'Busca em lista e seleção múltipla', 'Autocomplete e MultiSelect (Reka UI Combobox), filtro sem acento, busca no servidor.'),
   composicao('file-upload', 'Envio de arquivo', 'FileUpload: arrastar e soltar, validação de tipo/tamanho/quantidade e estado de cada envio.'),
-  composicao('date-picker', 'Seletor de data', 'DatePicker: digitação dd/mm/aaaa + calendário, pt-BR, v-model em ISO.'),
+  composicao('date-picker', 'Data, período e hora', 'DatePicker, DateRangePicker e TimePicker: digitação + calendário, pt-BR, valores em ISO.'),
   // o Tiptap exige @tiptap/pm instalado, mas o código não o importa direto
   ((item) => ({ ...item, dependencies: [...item.dependencies, ver('@tiptap/pm')].sort() }))(
     composicao('text-editor', 'Editor de texto', 'TextEditor (Tiptap): negrito, itálico, sublinhado, títulos, listas, citação e link.'),
   ),
+  composicao('charts', 'Gráficos', 'BarChart, LineChart e DonutChart (unovis): cores chart-1…5, pt-BR, dados também em tabela.'),
+  composicao('command-palette', 'Busca rápida', 'CommandPalette: Ctrl+K abre de qualquer tela; busca telas e ações sem acento.'),
   composicao('tree', 'Árvore', 'Tree (Reka UI): hierarquia com seleção única ou múltipla e navegação por teclado.'),
   {
     name: 'sted-atualizar',
@@ -174,7 +176,7 @@ const items = [
     registryDependencies: [
       ...['sted-theme', 'sted-fonts', 'sted-setup', 'sted-verificar', 'sted-atualizar', 'sted-migracao'].map(url),
       ...uiFolders.map((f) => url(`sted-${f}`)),
-      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout', 'sted-file-upload', 'sted-date-picker', 'sted-text-editor', 'sted-tree', 'sted-config', 'sted-masked-input', 'sted-autocomplete'].map(url),
+      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout', 'sted-file-upload', 'sted-date-picker', 'sted-text-editor', 'sted-tree', 'sted-config', 'sted-masked-input', 'sted-autocomplete', 'sted-command-palette'].map(url),
     ],
   },
 ]

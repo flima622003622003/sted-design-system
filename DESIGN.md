@@ -35,9 +35,9 @@ As 20 variáveis do Figma têm 13 valores únicos. Os nomes atuais dizem **onde*
 | verde_botao_card_legenda | #168821 | `verde` | `success` |
 | fundo_mensagens | #E4F0E5 | `verde-tint` | (paleta; sem uso no modelo b) |
 | azul_label | #155BCB | `azul` | `info` |
-| amarelo_botao | #B38C00 | `dourado` | `warning-strong`, `chart-4` · nunca texto (ver 1.4) |
+| amarelo_botao | #B38C00 | `dourado` | `warning-strong` · nunca texto (ver 1.4) |
 | *(step_tcc, alerta)* | #FFCD07 | `amarelo` | `warning` |
-| cinza_tooltip | #5D5D52 | `cinza-600` | `chart-5` |
+| cinza_tooltip | #5D5D52 | `cinza-600` | — |
 | cinza_claro | #8D9297 | `cinza-400` | `input` (borda de campo) |
 | cinza_pagatual_breadcumbs | #555555 | `cinza-700` | `muted-foreground` |
 | cinza_linha | #ADADAD | `cinza-300` | `border` (divisores) |
@@ -74,7 +74,10 @@ As 20 variáveis do Figma têm 13 valores únicos. Os nomes atuais dizem **onde*
 
 **Extensões STED** (não existem no shadcn padrão): `success`, `warning`, `warning-strong`, `info`
 (cada uma com `-foreground`, exceto `warning-strong`). A família `sidebar-*` e as cores
-`chart-1…5` (vinho, azul, verde, dourado, cinza-600) seguem o shadcn.
+`chart-1…5` (vinho claro #B03A52, azul #257DE0, laranja #F47230, verde-água #00B894, violeta #6A4CE2): paleta só de gráficos,
+em ordem fixa, aprovada no validador de daltonismo (ΔE ≥ 12 entre vizinhas). Não usa verde de sucesso nem amarelo de
+alerta, que são de status. Laranja e verde-água ficam abaixo de 3:1 no branco: por isso todo gráfico tem legenda e
+tabela com os dados.
 
 ### 1.4 Relatório de contraste (WCAG 2.1)
 

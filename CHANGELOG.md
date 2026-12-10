@@ -23,6 +23,11 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Novos: `FileUpload` (envio de arquivo), `DatePicker` (seletor de data), `TextEditor` (editor de texto),
   `Tree` (árvore), `MaskedInput` (CPF, CNPJ, telefone, CEP, com validação), `Autocomplete` (busca em lista),
   `MultiSelect` (seleção múltipla), `NumberField` (campo numérico), `Progress`, `Accordion`, `Empty` (estado vazio).
+- Gráficos (`BarChart`, `LineChart`, `DonutChart`) com os dados também em tabela; nova paleta `chart-1…5`, validada
+  para daltonismo, que não repete as cores de status.
+- `DateRangePicker` (período), `TimePicker` (hora), `ToggleGroup` (grupo de alternância), `CommandPalette` (busca Ctrl+K).
+- Páginas próprias para Botão, Card, Avatar, Painel lateral e Popover, Paginação, Carregamento, Calendário, Rótulo e separador.
+- Textos em inglês que sobravam (Close, Loading, Previous, Next…) traduzidos; Skeleton sem pulsação com “menos movimento”.
 - `StedConfig`: idioma pt-BR e textos de leitor de tela em português; envolve o `App.vue`. Fundamentos → Ícones: biblioteca Lucide, tamanhos, ícones padrão e tabela PrimeIcons → Lucide.
 - Sobreposições e navegação: Dialog, AlertDialog, DropdownMenu, Breadcrumb, Tabs, Stepper.
 - Estrutura da tela: `AdminLayout` (menu lateral com logo do sistema e logo da STED), `PageHeader`, `StatCard`,

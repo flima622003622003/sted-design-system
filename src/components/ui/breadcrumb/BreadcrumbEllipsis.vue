@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+// STED: textos para leitor de tela em português.
 import type { HTMLAttributes } from "vue"
 import { MoreHorizontal } from "@lucide/vue"
 import { cn } from "@/lib/utils"
@@ -18,6 +19,6 @@ const props = defineProps<{
     <slot>
       <MoreHorizontal class="size-4" />
     </slot>
-    <span class="sr-only">More</span>
+    <span class="sr-only">Mais itens</span>
   </span>
 </template>

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+// STED: dias indisponíveis riscados em muted-foreground (o oficial usava destructive-foreground, branco, e sumiam).
 import type { CalendarCellTriggerProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
@@ -27,7 +28,7 @@ const forwardedProps = useForwardProps(delegatedProps)
       // Disabled
       'data-[disabled]:text-muted-foreground data-[disabled]:opacity-50',
       // Unavailable
-      'data-[unavailable]:text-destructive-foreground data-[unavailable]:line-through',
+      'data-[unavailable]:text-muted-foreground data-[unavailable]:line-through data-[unavailable]:opacity-60',
       // Outside months
       'data-[outside-view]:text-muted-foreground',
       props.class,

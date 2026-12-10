@@ -370,8 +370,17 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `ProgressBar` | `Progress` | nome com `aria-labelledby` |
 | `Accordion` | `Accordion` | |
 | (lista vazia do `DataTable`) | `Empty` | |
+| `Chart` | `BarChart`, `LineChart`, `DonutChart` (`components/sted/charts`) | cores `chart-1…5`; dados também em tabela |
+| `DatePicker` com `selectionMode="range"` | `DateRangePicker` | `v-model` `{ inicio, fim }` em ISO |
+| `DatePicker` com `timeOnly` | `TimePicker` | `v-model` `'HH:mm'` |
+| `SelectButton` / `ToggleButton` | `ToggleGroup` | `type="single"` ou `"multiple"` |
+| `Sidebar` (painel) / `Drawer` | `Sheet` | |
+| `OverlayPanel` / `Popover` | `Popover` | |
+| `Paginator` | `Pagination` (o `DataTable` já traz a sua) | |
+| `ProgressSpinner` / `Skeleton` | `Spinner` / `Skeleton` | |
+| `Divider` | `Separator` | |
 
-Componentes PrimeVue sem equivalente no DS (por exemplo `Chart`, `SelectButton`, `Slider`, `Carousel`):
+Componentes PrimeVue sem equivalente no DS (por exemplo `Slider`, `Carousel`, `ContextMenu`, `Menubar`):
 mantenha o PrimeVue com a ponte e peça a inclusão no DS (ver Governança). Não crie uma versão local.
 
 #### Checklist por tela migrada

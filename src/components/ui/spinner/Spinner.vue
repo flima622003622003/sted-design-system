@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// STED: textos para leitor de tela em português.
 import type { HTMLAttributes } from "vue"
 import { Loader2Icon } from "@lucide/vue"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ const props = defineProps<{
 <template>
   <Loader2Icon
     role="status"
-    aria-label="Loading"
+    aria-label="Carregando"
     :class="cn('size-4 animate-spin', props.class)"
   />
 </template>

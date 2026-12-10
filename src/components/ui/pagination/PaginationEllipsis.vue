@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// STED: textos visíveis em português.
 import type { PaginationEllipsisProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { MoreHorizontal } from "@lucide/vue"
@@ -19,7 +20,7 @@ const delegatedProps = reactiveOmit(props, "class")
   >
     <slot>
       <MoreHorizontal class="size-4" />
-      <span class="sr-only">More pages</span>
+      <span class="sr-only">Mais páginas</span>
     </slot>
   </PaginationEllipsis>
 </template>

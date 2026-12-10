@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// STED: textos visíveis em português.
 import type { PaginationFirstProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ButtonVariants } from '@/components/ui/button'
@@ -27,7 +28,7 @@ const forwarded = useForwardProps(delegatedProps)
   >
     <slot>
       <ChevronLeftIcon />
-      <span class="hidden sm:block">First</span>
+      <span class="hidden sm:block">Primeira</span>
     </slot>
   </PaginationFirst>
 </template>

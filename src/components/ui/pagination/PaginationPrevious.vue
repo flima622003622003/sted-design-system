@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// STED: textos visíveis em português.
 import type { PaginationPrevProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ButtonVariants } from '@/components/ui/button'
@@ -27,7 +28,7 @@ const forwarded = useForwardProps(delegatedProps)
   >
     <slot>
       <ChevronLeftIcon />
-      <span class="hidden sm:block">Previous</span>
+      <span class="hidden sm:block">Anterior</span>
     </slot>
   </PaginationPrev>
 </template>

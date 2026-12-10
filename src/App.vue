@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { StedConfig } from '@/components/sted/config'
 import { Toaster } from '@/components/ui/sonner'
-import { TooltipProvider } from '@/components/ui/tooltip'
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="300">
+  <StedConfig>
     <RouterView />
-  </TooltipProvider>
+  </StedConfig>
   <Toaster position="top-right" close-button />
 </template>

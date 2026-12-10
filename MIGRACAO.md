@@ -218,14 +218,15 @@ createApp(App).use(createRouter({ history: createWebHistory(), routes })).mount(
 ```vue
 <!-- src/App.vue -->
 <script setup lang="ts">
+// StedConfig: idioma pt-BR, textos de leitor de tela em português e tempo das dicas (Tooltip)
+import { StedConfig } from '@/components/sted/config'
 import { Toaster } from '@/components/ui/sonner'
-import { TooltipProvider } from '@/components/ui/tooltip'
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="300">
+  <StedConfig>
     <RouterView />
-  </TooltipProvider>
+  </StedConfig>
   <Toaster position="top-right" close-button />
 </template>
 ```
@@ -362,8 +363,15 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `Editor` (Quill) | `TextEditor` (`components/sted/text-editor`) | HTML no `v-model`; sanitize antes de exibir |
 | `Tree` | `Tree` (`components/sted/tree`) | nós `{ id, rotulo, filhos }`; `v-model` com ids |
 | PrimeIcons (`pi pi-*`) | Lucide (`@lucide/vue`) | tabela completa em Fundamentos → Ícones |
+| `InputMask` | `MaskedInput` (`components/sted/masked-input`) | máscaras prontas `cpf`, `cnpj`, `telefone`, `cep`; `validarCpf`/`validarCnpj` |
+| `AutoComplete` | `Autocomplete` (`components/sted/autocomplete`) | opções `{ valor, rotulo, descricao? }`; busca no servidor com `@buscar` |
+| `MultiSelect` | `MultiSelect` (`components/sted/autocomplete`) | `v-model` com a lista de valores |
+| `InputNumber` | `NumberField` | moeda e unidade com `format-options` |
+| `ProgressBar` | `Progress` | nome com `aria-labelledby` |
+| `Accordion` | `Accordion` | |
+| (lista vazia do `DataTable`) | `Empty` | |
 
-Componentes PrimeVue sem equivalente no DS (por exemplo `AutoComplete`, `MultiSelect`, `InputMask`, `Chart`):
+Componentes PrimeVue sem equivalente no DS (por exemplo `Chart`, `SelectButton`, `Slider`, `Carousel`):
 mantenha o PrimeVue com a ponte e peça a inclusão no DS (ver Governança). Não crie uma versão local.
 
 #### Checklist por tela migrada

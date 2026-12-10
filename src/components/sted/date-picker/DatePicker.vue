@@ -48,8 +48,6 @@ const valor = computed<DateValue | undefined>({
 const minimo = computed(() => lerData(props.min))
 const maximo = computed(() => lerData(props.max))
 const aberto = ref(false)
-// nomes das partes lidos pelo leitor de tela (o Reka UI anuncia em inglês)
-const nomesPartes: Record<string, string> = { day: 'dia', month: 'mês', year: 'ano' }
 
 function escolher(d: DateValue | undefined) {
   valor.value = d
@@ -85,7 +83,6 @@ function escolher(d: DateValue | undefined) {
         <DateFieldInput
           v-else
           :part="item.part"
-          :aria-label="nomesPartes[item.part] ?? item.part"
           class="rounded-sm px-0.5 outline-none focus:bg-primary focus:text-primary-foreground data-[placeholder]:text-muted-foreground focus:data-[placeholder]:text-primary-foreground"
         >
           {{ item.value }}

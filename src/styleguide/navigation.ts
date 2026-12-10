@@ -61,6 +61,10 @@ export const areas: NavArea[] = [
           { name: 'Input e validação', href: '/styleguide/componentes/input' },
           { name: 'Textarea', href: '/styleguide/componentes/textarea' },
           { name: 'Select', href: '/styleguide/componentes/select' },
+          { name: 'Busca em lista', href: '/styleguide/componentes/busca-em-lista' },
+          { name: 'Seleção múltipla', href: '/styleguide/componentes/selecao-multipla' },
+          { name: 'Campo com máscara', href: '/styleguide/componentes/mascara' },
+          { name: 'Campo numérico', href: '/styleguide/componentes/numero' },
           { name: 'Checkbox, Radio e Switch', href: '/styleguide/componentes/escolhas' },
           { name: 'Seletor de data', href: '/styleguide/componentes/data' },
           { name: 'Envio de arquivo', href: '/styleguide/componentes/envio-de-arquivo' },
@@ -72,6 +76,8 @@ export const areas: NavArea[] = [
         items: [
           { name: 'Tabela', href: '/styleguide/componentes/tabela' },
           { name: 'Badge, Alert, Tooltip e Toast', href: '/styleguide/componentes/feedback' },
+          { name: 'Barra de progresso', href: '/styleguide/componentes/progresso' },
+          { name: 'Estado vazio', href: '/styleguide/componentes/estado-vazio' },
         ],
       },
       {
@@ -79,6 +85,7 @@ export const areas: NavArea[] = [
         items: [
           { name: 'Dialog e DropdownMenu', href: '/styleguide/componentes/sobreposicoes' },
           { name: 'Breadcrumb, Tabs e Stepper', href: '/styleguide/componentes/navegacao' },
+          { name: 'Acordeão', href: '/styleguide/componentes/acordeao' },
           { name: 'Árvore', href: '/styleguide/componentes/arvore' },
           { name: 'Estrutura da tela', href: '/styleguide/componentes/layout' },
         ],

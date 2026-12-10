@@ -28,8 +28,12 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Testar a configuração do nginx** no servidor real (comandos de conferência em `deploy/PUBLICACAO.md`).
 - [ ] **Logo da STED para fundo escuro**: não existe na pasta da marca; necessário antes de um tema escuro.
 - [ ] **Tema escuro**: preparado (`.dark`), mas sem cores definidas.
-- [ ] **Componentes ainda fora do DS** (o PrimeVue tem, os sistemas podem precisar): AutoComplete, MultiSelect,
-      seletor de hora, período num campo só (DateRange). Entram por pedido (Governança).
+- [ ] **Componentes de prioridade média**: gráficos, seletor de hora, período num campo só, grupo de botões de
+      alternância, paleta de busca (Ctrl+K). Baixa: slider, carrossel, menu de contexto, barra de menus.
+- [ ] **Páginas próprias para componentes já instalados**: Botão, Card, Avatar, Sheet, Popover, Pagination, Skeleton,
+      Spinner, Separator, Label, Calendar (etapa 3 da Fase 7).
+- [ ] **Busca no servidor no MultiSelect** (hoje só lista na tela).
+- [ ] **Sistemas já instalados**: envolver o App.vue com `StedConfig` (o robô de atualização não mexe no App.vue).
 - [ ] **Testar FileUpload, DatePicker, TextEditor e Tree num sistema real** (leitor de tela NVDA incluso) antes de
       mudar o status de “Novo” para “Estável”.
 - [ ] **Sanitização do HTML do TextEditor**: definir a biblioteca padrão no servidor (por linguagem dos backends).
@@ -49,6 +53,8 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Concluído
 
+- [x] Prioridade alta (2026-12-10): MaskedInput, Autocomplete, MultiSelect, NumberField, Progress, Accordion, Empty,
+      StedConfig (pt-BR para leitor de tela).
 - [x] Componentes novos (2026-12-10): FileUpload, DatePicker, TextEditor, Tree, com página no formato de abas;
       Fundamentos → Ícones (Lucide, ícones padrão, PrimeIcons → Lucide).
 - [x] Fase 6: automação, parte local (2026-12-10): `versao.json`, robô `sted-atualizar` (testado em sistema

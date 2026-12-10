@@ -21,7 +21,9 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
   sucesso, alerta e informação), Checkbox, RadioGroup, Switch, `PasswordInput`.
 - Dados e feedback: Table, `DataTable` (busca, ordenação, paginação), Badge, Alert, Tooltip, Toast.
 - Novos: `FileUpload` (envio de arquivo), `DatePicker` (seletor de data), `TextEditor` (editor de texto),
-  `Tree` (árvore). Fundamentos → Ícones: biblioteca Lucide, tamanhos, ícones padrão e tabela PrimeIcons → Lucide.
+  `Tree` (árvore), `MaskedInput` (CPF, CNPJ, telefone, CEP, com validação), `Autocomplete` (busca em lista),
+  `MultiSelect` (seleção múltipla), `NumberField` (campo numérico), `Progress`, `Accordion`, `Empty` (estado vazio).
+- `StedConfig`: idioma pt-BR e textos de leitor de tela em português; envolve o `App.vue`. Fundamentos → Ícones: biblioteca Lucide, tamanhos, ícones padrão e tabela PrimeIcons → Lucide.
 - Sobreposições e navegação: Dialog, AlertDialog, DropdownMenu, Breadcrumb, Tabs, Stepper.
 - Estrutura da tela: `AdminLayout` (menu lateral com logo do sistema e logo da STED), `PageHeader`, `StatCard`,
   `StedLogo`.

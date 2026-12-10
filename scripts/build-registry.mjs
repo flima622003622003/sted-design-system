@@ -118,6 +118,9 @@ const items = [
   composicao('form', 'Composições de formulário', 'PasswordInput (senha com mostrar/ocultar).'),
   composicao('brand', 'Marca STED', 'StedLogo (logo horizontal STED/UFMA). Requer public/brand (node scripts/sted-setup.mjs).', [url('sted-setup')]),
   composicao('layout', 'Estrutura da tela', 'AdminLayout, AppSidebar, PageHeader e StatCard.'),
+  composicao('config', 'Configuração STED', 'StedConfig: idioma pt-BR e textos de leitor de tela em português. Envolve o App.vue.'),
+  composicao('masked-input', 'Campo com máscara', 'MaskedInput: CPF, CNPJ, telefone, CEP ou padrão próprio; validarCpf e validarCnpj.'),
+  composicao('autocomplete', 'Busca em lista e seleção múltipla', 'Autocomplete e MultiSelect (Reka UI Combobox), filtro sem acento, busca no servidor.'),
   composicao('file-upload', 'Envio de arquivo', 'FileUpload: arrastar e soltar, validação de tipo/tamanho/quantidade e estado de cada envio.'),
   composicao('date-picker', 'Seletor de data', 'DatePicker: digitação dd/mm/aaaa + calendário, pt-BR, v-model em ISO.'),
   // o Tiptap exige @tiptap/pm instalado, mas o código não o importa direto
@@ -171,7 +174,7 @@ const items = [
     registryDependencies: [
       ...['sted-theme', 'sted-fonts', 'sted-setup', 'sted-verificar', 'sted-atualizar', 'sted-migracao'].map(url),
       ...uiFolders.map((f) => url(`sted-${f}`)),
-      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout', 'sted-file-upload', 'sted-date-picker', 'sted-text-editor', 'sted-tree'].map(url),
+      ...['sted-data-table', 'sted-form', 'sted-brand', 'sted-layout', 'sted-file-upload', 'sted-date-picker', 'sted-text-editor', 'sted-tree', 'sted-config', 'sted-masked-input', 'sted-autocomplete'].map(url),
     ],
   },
 ]

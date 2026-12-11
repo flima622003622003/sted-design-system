@@ -25,6 +25,9 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Técnicas (comigo, quando houver o que falta)
 
+> **Em espera (decisão de 2026-12-11):** Landing page, fundamentos sem página, componentes que faltam e tema escuro
+> ficam para depois. Não implementar até novo pedido.
+
 - [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): falta só a Landing page (só se houver
       portal público). Feitos: fundamentos Espaçamento, Grid e Superfícies; Tela de detalhe com DataList e Timeline;
       Configurações e perfil; Formulário em etapas; Login e páginas de erro.

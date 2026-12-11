@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Estrutura do style guide: barra superior com as áreas (Começar, Fundamentos, Componentes…) e, dentro de cada
 // área, o menu lateral dela. A página Início ocupa a largura toda.
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { ChevronRight } from '@lucide/vue'
 import { StedLogo } from '@/components/sted/brand'
 import { areaDoEndereco, areas } from './navigation'
 
@@ -22,6 +23,30 @@ const ativo = computed(() => {
   )
 })
 const isActive = (href: string) => ativo.value === href
+
+// Grupos do menu lateral recolhíveis. Padrão: só o grupo da página atual aberto. O que a pessoa abre ou fecha
+// fica guardado no navegador; ao entrar numa página, o grupo dela sempre abre.
+const CHAVE = 'sted-ds:menu-grupos'
+const abertos = ref<Record<string, boolean>>({})
+try {
+  abertos.value = JSON.parse(localStorage.getItem(CHAVE) ?? '{}')
+} catch {
+  abertos.value = {}
+}
+const chaveGrupo = (titulo: string) => `${area.value?.name}/${titulo}`
+const temAtivo = (itens: { href: string }[]) => itens.some((i) => isActive(i.href))
+const grupoAberto = (titulo: string, itens: { href: string }[]) => abertos.value[chaveGrupo(titulo)] ?? temAtivo(itens)
+function alternarGrupo(titulo: string, itens: { href: string }[]) {
+  abertos.value = { ...abertos.value, [chaveGrupo(titulo)]: !grupoAberto(titulo, itens) }
+  localStorage.setItem(CHAVE, JSON.stringify(abertos.value))
+}
+watch(ativo, () => {
+  const secao = area.value?.sections.find((s) => s.title && temAtivo(s.items))
+  if (secao?.title && abertos.value[chaveGrupo(secao.title)] === false) {
+    abertos.value = { ...abertos.value, [chaveGrupo(secao.title)]: true }
+    localStorage.setItem(CHAVE, JSON.stringify(abertos.value))
+  }
+}, { immediate: true })
 </script>
 
 <template>
@@ -35,7 +60,7 @@ const isActive = (href: string) => ativo.value === href
 
     <header class="sticky top-0 z-40 border-b border-border bg-background">
       <div class="flex h-16 items-center gap-6 px-4 lg:px-6">
-        <RouterLink to="/styleguide" class="flex shrink-0 items-center gap-3" aria-label="Design System STED, início">
+        <RouterLink to="/styleguide" class="flex shrink-0 items-center gap-3">
           <StedLogo class="h-9" />
           <span class="hidden border-l border-border pl-3 leading-tight sm:block">
             <span class="block text-sm font-semibold">Design System</span>
@@ -65,13 +90,33 @@ const isActive = (href: string) => ativo.value === href
         v-if="area"
         class="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-sidebar-border bg-sidebar px-4 py-6 text-sidebar-foreground lg:block"
       >
-        <nav class="flex flex-col gap-6" :aria-label="area.name">
+        <nav class="flex flex-col gap-3" :aria-label="area.name">
           <p class="px-2 text-base font-semibold">{{ area.name }}</p>
           <div v-for="(section, i) in area.sections" :key="section.title ?? i">
-            <h2 v-if="section.title" class="mb-2 px-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {{ section.title }}
+            <!-- grupo recolhível: título em negrito é um botão dentro do h2 (padrão de acordeão) -->
+            <h2 v-if="section.title" class="mb-1">
+              <button
+                type="button"
+                class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-bold text-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+                :aria-expanded="grupoAberto(section.title, section.items)"
+                :aria-controls="`grupo-${i}`"
+                @click="alternarGrupo(section.title, section.items)"
+              >
+                <ChevronRight
+                  class="size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none"
+                  :class="grupoAberto(section.title, section.items) && 'rotate-90'"
+                  aria-hidden="true"
+                />
+                <span class="flex-1">{{ section.title }}</span>
+                <span class="text-xs font-normal text-muted-foreground tabular-nums">{{ section.items.length }}<span class="sr-only"> itens</span></span>
+              </button>
             </h2>
-            <ul class="flex flex-col gap-0.5">
+            <ul
+              v-show="!section.title || grupoAberto(section.title, section.items)"
+              :id="`grupo-${i}`"
+              class="flex flex-col gap-0.5"
+              :class="section.title && 'ml-4 border-l border-sidebar-border pl-2'"
+            >
               <li v-for="item in section.items" :key="item.href">
                 <RouterLink
                   :to="item.href"

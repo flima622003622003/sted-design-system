@@ -11,6 +11,11 @@ verificar:
   script:
     - npm ci
     - npm run build          # tokens + verificador de cores + tipos + build
+    - npx playwright-core install --with-deps chromium
+    - A11Y_NAVEGADOR=chromium node scripts/a11y.mjs   # acessibilidade automática (axe-core) no build
+  artifacts:
+    when: on_failure
+    paths: [a11y-relatorio.json]
 
 publicar:
   stage: publicar

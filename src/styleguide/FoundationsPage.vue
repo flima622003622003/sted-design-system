@@ -127,7 +127,8 @@ const radio = ref('interno')
           <tbody>
             <tr v-for="c in checks" :key="c.label" class="border-b last:border-0">
               <td class="px-4 py-3">
-                <span class="inline-block rounded-sm border px-3 py-1 font-medium" :style="{ background: c.bg, color: c.fg }">Texto</span>
+                <!-- amostra de contraste: algumas reprovam de propósito; o teste automático (npm run a11y) ignora data-a11y-amostra -->
+                <span data-a11y-amostra class="inline-block rounded-sm border px-3 py-1 font-medium" :style="{ background: c.bg, color: c.fg }">Texto</span>
               </td>
               <td class="px-4 py-3">{{ c.label }}</td>
               <td class="px-4 py-3 font-mono">{{ contrastRatio(c.fg, c.bg).toFixed(2) }}:1</td>

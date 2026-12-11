@@ -379,6 +379,9 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `Paginator` | `Pagination` (o `DataTable` já traz a sua) | |
 | `ProgressSpinner` / `Skeleton` | `Spinner` / `Skeleton` | |
 | `Divider` | `Separator` | |
+| `InputOtp` | `PinInput` (com `otp`) | |
+| `Chips` / `AutoComplete` multiple livre | `TagsInput` | |
+| `Panel` / `Fieldset` com `toggleable` | `Collapsible` | |
 
 Componentes PrimeVue sem equivalente no DS (por exemplo `Slider`, `Carousel`, `ContextMenu`, `Menubar`):
 mantenha o PrimeVue com a ponte e peça a inclusão no DS (ver Governança). Não crie uma versão local.

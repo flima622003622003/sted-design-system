@@ -19,6 +19,13 @@ const emit = defineEmits<{ logout: []; profile: [] }>()
 
 <template>
   <SidebarProvider>
+    <!-- STED: primeiro item do Tab; aparece só com foco de teclado -->
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
     <AppSidebar
       :system="system"
       :subtitle="subtitle"
@@ -35,7 +42,7 @@ const emit = defineEmits<{ logout: []; profile: [] }>()
         <slot name="breadcrumb" />
         <div class="ml-auto flex items-center gap-2"><slot name="topbar" /></div>
       </header>
-      <main id="conteudo" class="flex flex-1 flex-col gap-6 p-6">
+      <main id="conteudo" tabindex="-1" class="flex flex-1 flex-col gap-6 p-6 outline-none">
         <slot />
       </main>
     </SidebarInset>

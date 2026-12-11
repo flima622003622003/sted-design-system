@@ -53,6 +53,10 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Concluído
 
+- [x] Acessibilidade automatizada: `npm run a11y` (axe-core + Playwright, WCAG 2.2 A/AA) em todas as páginas e
+      abas; incluída nos rascunhos de CI do DS (2026-12-11). Pendentes do CI: lint, testes unitários, regressão visual.
+- [x] Todas as páginas no formato de abas com Acessibilidade; Tags, Código de verificação, Seção recolhível;
+      menu do style guide com grupos recolhíveis (2026-12-10).
 - [x] Prioridade média (2026-12-10): gráficos, período, hora, grupo de alternância, busca rápida; páginas de Botão, Card,
       Avatar, Sheet/Popover, Paginação, Carregamento, Calendário, Rótulo/separador.
 - [x] Prioridade alta (2026-12-10): MaskedInput, Autocomplete, MultiSelect, NumberField, Progress, Accordion, Empty,

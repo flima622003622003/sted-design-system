@@ -13,7 +13,7 @@ import { Spinner } from '@/components/ui/spinner'
 
 <template>
   <!-- tela carregando: o desenho do que vem -->
-  <div v-if="carregando" aria-busy="true" aria-label="Carregando lista de cursos">
+  <div v-if="carregando" role="region" aria-busy="true" aria-label="Carregando lista de cursos">
     <Skeleton class="h-5 w-48" />
     <Skeleton class="h-4 w-full" />
   </div>
@@ -33,7 +33,7 @@ import { Spinner } from '@/components/ui/spinner'
   >
     <template #exemplo>
       <div class="grid gap-8 md:grid-cols-2">
-        <div class="flex flex-col gap-3 rounded-xl border border-border p-6" aria-busy="true" aria-label="Exemplo de carregamento de cartão">
+        <div class="flex flex-col gap-3 rounded-xl border border-border p-6" role="region" aria-busy="true" aria-label="Exemplo de carregamento de cartão">
           <Skeleton class="h-5 w-40" />
           <Skeleton class="h-4 w-full" />
           <Skeleton class="h-4 w-3/4" />
@@ -93,7 +93,7 @@ import { Spinner } from '@/components/ui/spinner'
       <section>
         <h2>O que a tela precisa fazer</h2>
         <ul class="lista">
-          <li>Marcar a área do Skeleton com <code>aria-busy="true"</code> e um nome (“Carregando lista de cursos”).</li>
+          <li>Marcar a área do Skeleton com <code>role="region"</code>, <code>aria-busy="true"</code> e um nome (“Carregando lista de cursos”).</li>
           <li>Quando o conteúdo chega, não mova o foco; anuncie só se a pessoa pediu a carga (busca).</li>
         </ul>
       </section>

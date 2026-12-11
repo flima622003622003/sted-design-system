@@ -78,6 +78,8 @@ pedido → triagem (quinzenal) → proposta no style guide → revisão → vers
 ### Checklist de revisão
 
 - [ ] `npm run build` passa (inclui tokens, verificador de cores e checagem de tipos).
+- [ ] `npm run a11y` passa: verificação automática (axe-core, WCAG 2.2 A/AA) em todas as páginas e abas do style guide.
+      Ela pega uma parte dos problemas; a linha de teclado e leitor de tela abaixo continua obrigatória.
 - [ ] O style guide mostra a mudança: exemplo, quando usar, regras.
 - [ ] Teclado, foco visível, nomes acessíveis e leitor de tela conferidos.
 - [ ] Contraste conferido (página Fundamentos) se mexeu em cor.

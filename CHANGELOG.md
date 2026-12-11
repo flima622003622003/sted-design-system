@@ -28,6 +28,12 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - `DateRangePicker` (período), `TimePicker` (hora), `ToggleGroup` (grupo de alternância), `CommandPalette` (busca Ctrl+K).
 - Páginas próprias para Botão, Card, Avatar, Painel lateral e Popover, Paginação, Carregamento, Calendário, Rótulo e separador.
 - Textos em inglês que sobravam (Close, Loading, Previous, Next…) traduzidos; Skeleton sem pulsação com “menos movimento”.
+- Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
+  verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
+- Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- `npm run a11y`: verificação automática de acessibilidade (axe-core) em todas as páginas do style guide. Corrigidos
+  os problemas que ela encontrou: segmentos de data e hora com alvo de 24 px, seletores de mês e ano do calendário
+  com nome, nome dos botões da página de ícones e do Stepper.
 - `StedConfig`: idioma pt-BR e textos de leitor de tela em português; envolve o `App.vue`. Fundamentos → Ícones: biblioteca Lucide, tamanhos, ícones padrão e tabela PrimeIcons → Lucide.
 - Sobreposições e navegação: Dialog, AlertDialog, DropdownMenu, Breadcrumb, Tabs, Stepper.
 - Estrutura da tela: `AdminLayout` (menu lateral com logo do sistema e logo da STED), `PageHeader`, `StatCard`,

@@ -4,8 +4,10 @@ import { toast } from 'vue-sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import ComponentDoc from '../doc/ComponentDoc.vue'
+import CodeBlock from '../doc/CodeBlock.vue'
+import DoDont from '../doc/DoDont.vue'
 
 function salvarComPromise() {
   toast.promise(new Promise((resolve) => setTimeout(resolve, 1800)), {
@@ -15,34 +17,46 @@ function salvarComPromise() {
   })
 }
 
-const usageToast = `import { toast } from 'vue-sonner'
+const codigo = `<script setup lang="ts">
+import { CircleAlert } from '@lucide/vue'
+import { toast } from 'vue-sonner'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 toast.success('Alterações salvas')
 toast.error('Não foi possível salvar', { description: 'Tente de novo.' })
-toast.warning('Prazo termina amanhã')
-toast.info('Reunião agendada')
-toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Falhou' })`
+toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Falhou' })
+<\/script>
+
+<template>
+  <Badge variant="success">Ativo</Badge>
+
+  <Alert variant="destructive">
+    <CircleAlert />
+    <AlertTitle>Não foi possível salvar</AlertTitle>
+    <AlertDescription>Verifique os campos destacados.</AlertDescription>
+  </Alert>
+
+  <Tooltip>
+    <TooltipTrigger as-child>
+      <Button variant="ghost" size="icon" aria-label="Ajuda"><CircleHelp /></Button>
+    </TooltipTrigger>
+    <TooltipContent>Ajuda</TooltipContent>
+  </Tooltip>
+</template>`
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-4xl flex-col gap-10 px-10 py-10">
-    <header class="flex flex-col gap-2">
-      <p class="text-sm text-muted-foreground">Componentes · Feedback</p>
-      <h1 class="text-3xl font-semibold tracking-tight">Badge, Alert, Tooltip e Toast</h1>
-      <p class="text-muted-foreground">
-        Quando usar cada um: <strong class="text-foreground">Badge</strong> para status de um item,
-        <strong class="text-foreground">Alert</strong> para mensagem fixa na página,
-        <strong class="text-foreground">Toast</strong> para confirmar uma ação que acabou de acontecer, e
-        <strong class="text-foreground">Tooltip</strong> para nomear um botão de ícone.
-      </p>
-    </header>
-
-    <Card>
-      <CardHeader>
-        <CardTitle>Badge</CardTitle>
-        <CardDescription>Status (Ativo/Inativo). A STED acrescenta success, warning e info.</CardDescription>
-      </CardHeader>
-      <CardContent class="flex flex-col gap-4">
+  <ComponentDoc
+    titulo="Badge, Alert, Tooltip e Toast"
+    grupo="Dados e mensagens"
+    status="estavel"
+    primevue="Tag / Message / Tooltip / Toast"
+    descricao="Mensagens e marcas de estado: Badge para o status de um item, Alert para aviso fixo na página, Toast para confirmar uma ação e Tooltip para nomear um botão de ícone."
+  >
+    <template #exemplo>
+      <div class="flex flex-col gap-8">
         <div class="flex flex-wrap gap-2">
           <Badge variant="success">Ativo</Badge>
           <Badge variant="secondary">Inativo</Badge>
@@ -52,78 +66,103 @@ toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Fa
           <Badge>Em revisão</Badge>
           <Badge variant="outline">Rascunho</Badge>
         </div>
-        <p class="text-sm text-muted-foreground">
-          Status "Inativo" usa <code>secondary</code> (neutro), não <code>destructive</code>: inativo não é um erro.
-        </p>
-      </CardContent>
-    </Card>
-
-    <Card>
-      <CardHeader>
-        <CardTitle>Alert</CardTitle>
-        <CardDescription>Mensagem que fica na página até a situação mudar.</CardDescription>
-      </CardHeader>
-      <CardContent class="grid gap-3">
-        <Alert variant="destructive">
-          <CircleAlert />
-          <AlertTitle>Não foi possível salvar</AlertTitle>
-          <AlertDescription>Verifique os campos destacados e tente de novo.</AlertDescription>
-        </Alert>
-        <Alert variant="success">
-          <CircleCheck />
-          <AlertTitle>Solicitação aprovada</AlertTitle>
-          <AlertDescription>Agora você já pode emitir o documento.</AlertDescription>
-        </Alert>
-        <Alert variant="warning">
-          <TriangleAlert />
-          <AlertTitle>Prazo de entrega em 3 dias</AlertTitle>
-          <AlertDescription>Envie a versão final até 15/03.</AlertDescription>
-        </Alert>
-        <Alert variant="info">
-          <Info />
-          <AlertTitle>Reunião agendada</AlertTitle>
-          <AlertDescription>12/03 às 14h, sala 204.</AlertDescription>
-        </Alert>
-      </CardContent>
-    </Card>
-
-    <Card>
-      <CardHeader>
-        <CardTitle>Toast (Sonner)</CardTitle>
-        <CardDescription>Aparece no canto e some sozinho.</CardDescription>
-      </CardHeader>
-      <CardContent class="flex flex-col gap-4">
-        <div class="flex flex-wrap gap-2">
-          <Button variant="outline" @click="toast.success('Alterações salvas', { description: 'Já disponíveis para os usuários.' })">Sucesso</Button>
-          <Button variant="outline" @click="toast.error('Não foi possível salvar', { description: 'Tente de novo em instantes.' })">Erro</Button>
-          <Button variant="outline" @click="toast.warning('Prazo termina amanhã')">Alerta</Button>
-          <Button variant="outline" @click="toast.info('Reunião agendada para 12/03')">Info</Button>
-          <Button variant="outline" @click="toast('Rascunho salvo automaticamente')">Neutro</Button>
-          <Button variant="outline" @click="salvarComPromise">Com carregamento</Button>
+        <div class="grid gap-3 md:grid-cols-2">
+          <Alert variant="destructive">
+            <CircleAlert />
+            <AlertTitle>Não foi possível salvar</AlertTitle>
+            <AlertDescription>Verifique os campos destacados e tente de novo.</AlertDescription>
+          </Alert>
+          <Alert variant="success">
+            <CircleCheck />
+            <AlertTitle>Solicitação aprovada</AlertTitle>
+            <AlertDescription>Agora você já pode emitir o documento.</AlertDescription>
+          </Alert>
+          <Alert variant="warning">
+            <TriangleAlert />
+            <AlertTitle>Prazo de entrega em 3 dias</AlertTitle>
+            <AlertDescription>Envie a versão final até 15/03.</AlertDescription>
+          </Alert>
+          <Alert variant="info">
+            <Info />
+            <AlertTitle>Reunião agendada</AlertTitle>
+            <AlertDescription>12/03 às 14h, sala 204.</AlertDescription>
+          </Alert>
         </div>
-        <pre class="overflow-x-auto rounded-md bg-muted p-4 font-mono text-sm"><code>{{ usageToast }}</code></pre>
-      </CardContent>
-    </Card>
-
-    <Card>
-      <CardHeader>
-        <CardTitle>Tooltip</CardTitle>
-        <CardDescription>Abre com mouse e com foco de teclado.</CardDescription>
-      </CardHeader>
-      <CardContent class="flex flex-col gap-4">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <Button variant="outline" @click="toast.success('Alterações salvas', { description: 'Já disponíveis para os usuários.' })">Toast de sucesso</Button>
+          <Button variant="outline" @click="toast.error('Não foi possível salvar', { description: 'Tente de novo em instantes.' })">De erro</Button>
+          <Button variant="outline" @click="toast.warning('Prazo termina amanhã')">De alerta</Button>
+          <Button variant="outline" @click="salvarComPromise">Com carregamento</Button>
           <Tooltip>
             <TooltipTrigger as-child>
               <Button variant="outline" size="icon" aria-label="Ajuda sobre modelos de documento"><CircleHelp /></Button>
             </TooltipTrigger>
             <TooltipContent>Modelos definem a estrutura do documento</TooltipContent>
           </Tooltip>
-          <span class="text-sm text-muted-foreground">Passe o mouse ou use Tab até o botão.</span>
         </div>
-        <p class="text-sm text-muted-foreground">
-          Tooltip só complementa: não coloque nele informação essencial, que não aparece no toque (celular).
-        </p>
-      </CardContent>
-    </Card>
-  </div>
+      </div>
+    </template>
+
+    <template #uso>
+      <section>
+        <h2>Qual usar</h2>
+        <table>
+          <thead><tr><th>Componente</th><th>Quando</th><th>Some sozinho?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Badge</strong></td><td>Status de um item (Ativo, Pendente, Reprovado)</td><td>Não</td></tr>
+            <tr><td><strong>Alert</strong></td><td>Situação da página que continua valendo (erro ao salvar, prazo perto)</td><td>Não: até a situação mudar</td></tr>
+            <tr><td><strong>Toast</strong></td><td>Confirmar uma ação que acabou de acontecer</td><td>Sim, em ~4 s</td></tr>
+            <tr><td><strong>Tooltip</strong></td><td>Nomear um botão de ícone ou dar uma dica curta</td><td>Sim, ao sair</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Boas práticas</h2>
+        <DoDont
+          :faca="['“Inativo” em secondary (neutro): inativo não é erro.', 'Toast de erro com o que fazer em seguida.', 'Alert com título curto e descrição com a ação.', 'Toast com “Desfazer” no lugar de confirmação, quando a ação tem volta.']"
+          :evite="['Informação essencial só no Tooltip (não aparece no toque).', 'Toast para erro que exige correção em campos (use as mensagens dos campos).', 'Várias cores de Badge sem significado definido.']"
+        />
+      </section>
+    </template>
+
+    <template #estilo>
+      <section>
+        <h2>Variantes</h2>
+        <p>Badge e Alert têm as variantes de status do DS: <code>success</code>, <code>warning</code>, <code>info</code> e <code>destructive</code>, além das neutras. Todas combinam cor com texto (e ícone no Alert): nunca só a cor.</p>
+        <p>Alerta usa <code>warning-strong</code> (dourado) no texto e no ícone, porque o amarelo puro não tem contraste no branco. Toast aparece no canto superior direito, com botão de fechar.</p>
+      </section>
+    </template>
+
+    <template #codigo>
+      <section>
+        <h2>Instalação</h2>
+        <CodeBlock codigo="npx shadcn-vue@2.9.0 add $DS/r/sted-badge.json $DS/r/sted-alert.json $DS/r/sted-tooltip.json $DS/r/sted-sonner.json" />
+        <p>O <code>Toaster</code> fica uma vez no <code>App.vue</code>; o <code>StedConfig</code> já traz o provedor das dicas (Tooltip).</p>
+      </section>
+      <section>
+        <h2>Uso</h2>
+        <CodeBlock :codigo="codigo" />
+      </section>
+    </template>
+
+    <template #acessibilidade>
+      <section>
+        <h2>O que o componente já faz</h2>
+        <ul class="lista">
+          <li>Alert: <code>role="alert"</code>. Toast: região viva, anunciada sem tirar o foco; pausa ao passar o mouse ou focar.</li>
+          <li>Tooltip abre com mouse e com foco de teclado, fecha com <kbd>Esc</kbd>.</li>
+          <li>Cores das variantes com contraste de texto acima de 4,5:1.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>O que a tela precisa fazer</h2>
+        <ul class="lista">
+          <li>Botão só de ícone: <code>aria-label</code> com o mesmo texto do Tooltip.</li>
+          <li>Alert que aparece depois de carregar a página é anunciado; não use para mensagens decorativas.</li>
+          <li>Toast não substitui mensagem persistente: se a pessoa precisa agir, use Alert ou a mensagem do campo.</li>
+          <li>Ícone do Alert é decoração: o título já diz o estado.</li>
+        </ul>
+      </section>
+    </template>
+  </ComponentDoc>
 </template>

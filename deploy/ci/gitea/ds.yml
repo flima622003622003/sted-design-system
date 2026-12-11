@@ -16,6 +16,9 @@ jobs:
         with: { node-version: 20 }
       - run: npm ci
       - run: npm run build
+      - run: npx playwright-core install --with-deps chromium
+      - run: node scripts/a11y.mjs
+        env: { A11Y_NAVEGADOR: chromium }
 
   publicar:
     if: ${{ startsWith(github.ref, 'refs/tags/v') }}

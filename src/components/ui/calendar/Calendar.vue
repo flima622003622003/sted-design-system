@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+// STED: seletores de mês e ano com nome ("Mês", "Ano") para o leitor de tela.
 import type { CalendarRootEmits, CalendarRootProps, DateValue } from "reka-ui"
 import type { HTMLAttributes, Ref } from "vue"
 import type { LayoutTypes } from "."
@@ -52,6 +53,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
           {{ formatter.custom(toDate(date), { month: 'short', calendar: date.calendar.identifier }) }}
         </div>
         <NativeSelect
+          aria-label="Mês"
           class="text-xs h-8 pr-6 pl-2 text-transparent relative"
           :model-value="date.month"
           @change="(e: Event) => {
@@ -75,6 +77,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
           {{ formatter.custom(toDate(date), { year: 'numeric', calendar: date.calendar.identifier }) }}
         </div>
         <NativeSelect
+          aria-label="Ano"
           class="text-xs h-8 pr-6 pl-2 text-transparent relative"
           :model-value="date.year"
           @change="(e: Event) => {

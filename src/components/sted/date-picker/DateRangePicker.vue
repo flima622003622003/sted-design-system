@@ -80,7 +80,7 @@ function escolher(r: DateRange) {
             v-else
             :part="item.part"
             :type="tipo"
-            class="rounded-sm px-0.5 outline-none focus:bg-primary focus:text-primary-foreground data-[placeholder]:text-muted-foreground focus:data-[placeholder]:text-primary-foreground"
+            class="inline-flex min-h-6 min-w-6 items-center justify-center rounded-sm px-0.5 outline-none focus:bg-primary focus:text-primary-foreground data-[placeholder]:text-muted-foreground focus:data-[placeholder]:text-primary-foreground"
           >
             {{ item.value }}
           </DateRangeFieldInput>

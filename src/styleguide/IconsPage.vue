@@ -125,13 +125,13 @@ const codigo = `import { Trash2 } from '@lucide/vue'
             <button
               type="button"
               class="group flex w-full items-center gap-3 rounded-lg border border-border bg-background p-3 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              :aria-label="`${i.conceito}: copiar ${i.nome}`"
               @click="copiar(i.nome)"
             >
               <component :is="i.icone" class="size-5 shrink-0" aria-hidden="true" />
               <span class="flex min-w-0 flex-col">
                 <span class="truncate text-sm font-medium">{{ i.conceito }}</span>
                 <span class="truncate font-mono text-xs text-muted-foreground">{{ copiado === i.nome ? 'Copiado' : i.nome }}</span>
+                <span class="sr-only">, copiar o nome</span>
               </span>
               <Check v-if="copiado === i.nome" class="ml-auto size-4 shrink-0 text-success" aria-hidden="true" />
               <Copy v-else class="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100" aria-hidden="true" />

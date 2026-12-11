@@ -69,6 +69,8 @@ const initials = computed(() =>
     </SidebarHeader>
 
     <SidebarContent>
+      <!-- STED: o menu é uma região de navegação com nome, para o leitor de tela pular direto para ela -->
+      <nav aria-label="Menu do sistema" class="contents">
       <SidebarGroup v-for="(group, gi) in groups" :key="group.label ?? gi">
         <SidebarGroupLabel v-if="group.label">{{ group.label }}</SidebarGroupLabel>
         <SidebarGroupContent>
@@ -78,13 +80,16 @@ const initials = computed(() =>
                 <RouterLink :to="item.to" :aria-current="isActive(item.to) ? 'page' : undefined">
                   <component :is="item.icon" v-if="item.icon" />
                   <span>{{ item.title }}</span>
+                  <!-- STED: o contador entra no nome do link ("Solicitações, 8 pendentes"); o número visível é decorativo -->
+                  <span v-if="item.badge !== undefined" class="sr-only">, {{ item.badge }} pendentes</span>
                 </RouterLink>
               </SidebarMenuButton>
-              <SidebarMenuBadge v-if="item.badge !== undefined">{{ item.badge }}</SidebarMenuBadge>
+              <SidebarMenuBadge v-if="item.badge !== undefined" aria-hidden="true">{{ item.badge }}</SidebarMenuBadge>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
+      </nav>
     </SidebarContent>
 
     <SidebarFooter>

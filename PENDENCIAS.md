@@ -7,13 +7,21 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Servidor do site `ds.sted.ufma.br`**: pedido à infraestrutura (requisitos e nginx em `deploy/PUBLICACAO.md`).
 - [ ] **Servidor git local** para o repositório do DS: pedido à infraestrutura (`deploy/REPOSITORIO.md`).
       Informar se será **GitLab** ou **Gitea/Forgejo** (define o formato dos pipelines de CI).
-- [ ] **Iniciar o git do DS localmente** com um primeiro commit, guardando o estado atual (aguarda sua autorização).
 - [ ] **Quem é quem** na governança: mantenedores, responsável pela marca, um revisor por sistema
       (`GOVERNANCA.md`, fim do arquivo).
 - [ ] **Canal de avisos** das versões (grupo, e-mail, página no Docmost…).
 - [ ] **Versão da primeira publicação**: recomendação de sair como `1.0.0`.
 - [ ] **Docmost**: criar a página "Design System STED" com links para o style guide (sem copiar o conteúdo).
-- [ ] **Lista dos sistemas** que vão adotar o DS (nome, novo ou PrimeVue, equipe), para planejar a migração.
+- [ ] **Lista dos sistemas** que vão adotar o DS (nome, novo, PrimeVue, PHP ou Laravel, equipe), para planejar a migração.
+- [ ] **DS para sistemas em PHP e Laravel** (adiado, aguardando decisão). Proposta em três camadas:
+      1. `sted.css`: tokens, fonte e classes de componente (`.sted-btn`, `.sted-input`, `.sted-card`…), gerado dos
+         mesmos tokens, com o visual dos componentes Vue;
+      2. interativos com recursos nativos (`<dialog>`, `<details>`, `<select>`, `<input type="date">`) e um `sted.js`
+         pequeno, sem dependências, para abas, menu de ações, busca em lista, Toast e máscaras;
+      3. componentes Blade para Laravel (`<x-sted-button>`, `<x-sted-field>`…) com rótulo, erro e ARIA já ligados.
+      Style guide com aba de código HTML/Blade ao lado do Vue; `npm run a11y` testando também as versões HTML.
+      Fora da 1ª versão: gráficos, editor de texto, árvore. **Antes de começar, levantar:** versão do Laravel, se usam
+      Livewire ou Alpine.js, e se os sistemas PHP usam algum framework CSS (ex.: Bootstrap), para a tabela de migração.
 
 ## Técnicas (comigo, quando houver o que falta)
 
@@ -52,6 +60,8 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] Menu do style guide em telas pequenas (celular): hoje o menu lateral some abaixo de 1024 px.
 
 ## Concluído
+
+- [x] Git do DS iniciado localmente, com commits a cada rodada (sem remoto até o servidor git existir).
 
 - [x] Acessibilidade automatizada: `npm run a11y` (axe-core + Playwright, WCAG 2.2 A/AA) em todas as páginas e
       abas; incluída nos rascunhos de CI do DS (2026-12-11). Pendentes do CI: lint, testes unitários, regressão visual.

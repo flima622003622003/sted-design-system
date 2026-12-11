@@ -31,6 +31,10 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- Fundamentos: páginas de **Espaçamento** (escala e onde cada espaço é usado), **Grid** (pontos de quebra, estrutura
+  da tela, larguras, grades comuns) e **Superfícies** (camadas, borda e sombra, sobreposição, tema escuro).
+- `DataList` (Lista de dados) e `Timeline` (Linha do tempo), com páginas no style guide.
+- Padrões: modelo **Tela de detalhe** (detalhe do usuário no exemplo administrativo; o nome na lista abre a tela).
 - Telas de exemplo: modo **Mostrar componentes** (botão no topo). Contorna cada componente do DS com o nome e link
   para a página no style guide; os de dentro aparecem ao passar o mouse; com uma janela aberta, só os dela. Painel
   "Componentes nesta tela" com a lista e links (caminho para teclado e leitor de tela).

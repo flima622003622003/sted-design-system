@@ -31,6 +31,8 @@ export const porDs: Record<string, InfoComponente> = {
   LineChart: c('LineChart', 'graficos'),
   DonutChart: c('DonutChart', 'graficos'),
   Tree: c('Tree', 'arvore'),
+  DataList: c('DataList', 'lista-de-dados'),
+  Timeline: c('Timeline', 'linha-do-tempo'),
 }
 
 /** componentes de base (data-slot do shadcn-vue) */

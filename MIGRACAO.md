@@ -383,6 +383,8 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `Chips` / `AutoComplete` multiple livre | `TagsInput` | |
 | Vários `Checkbox` com o mesmo `v-model` | `CheckboxGroup` | legenda, “Selecionar todos” e contador |
 | `Panel` / `Fieldset` com `toggleable` | `Collapsible` | |
+| `Timeline` | `Timeline` (`@/components/sted/timeline`) | eventos com `estado`: concluido, atual, pendente, erro |
+| Grade de rótulos e valores feita à mão | `DataList` + `DataListItem` | `dl` de verdade; vazio vira “Não informado” |
 
 Componentes PrimeVue sem equivalente no DS (por exemplo `Slider`, `Carousel`, `ContextMenu`, `Menubar`):
 mantenha o PrimeVue com a ponte e peça a inclusão no DS (ver Governança). Não crie uma versão local.

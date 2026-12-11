@@ -2,6 +2,7 @@
 // Modelo "lista com filtro + edição": usuários
 import type { ColumnDef } from '@tanstack/vue-table'
 import { h, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { Pencil } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DataTable, DataTableColumnHeader } from '@/components/sted/data-table'
 import { PageHeader } from '@/components/sted/layout'
+import { base } from '../adminNav'
 import { type Usuario, perfis, usuarios } from './data'
 import UsuarioFormDialog from './UsuarioFormDialog.vue'
 
@@ -22,7 +24,7 @@ function salvo(u: Usuario) {
 }
 
 const columns: ColumnDef<Usuario>[] = [
-  { accessorKey: 'nome', header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Nome' }), cell: ({ row }) => h('span', { class: 'font-medium' }, row.original.nome) },
+  { accessorKey: 'nome', header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Nome' }), cell: ({ row }) => h(RouterLink, { to: `${base}/administracao/usuarios/${row.original.id}`, class: 'font-medium text-primary underline-offset-4 hover:underline' }, () => row.original.nome) },
   { accessorKey: 'email', header: ({ column }) => h(DataTableColumnHeader, { column, title: 'E-mail' }), cell: ({ row }) => h('span', { class: 'text-muted-foreground' }, row.original.email) },
   {
     accessorKey: 'perfil',

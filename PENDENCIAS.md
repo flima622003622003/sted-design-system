@@ -25,6 +25,16 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Técnicas (comigo, quando houver o que falta)
 
+- [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): Configurações e perfil → Formulário em etapas
+      (inscrição em edital, com rascunho e revisão) → Login e páginas de erro (não encontrada, sem permissão, fora do
+      ar) → Landing page (só se houver portal público). Feitos: fundamentos Espaçamento, Grid e Superfícies; Tela de
+      detalhe com DataList e Timeline.
+- [ ] **Fundamentos ainda sem página**: Movimento (duração, curva, reduzir movimento), Foco, Escrita (voz e tom);
+      completar Tipografia (tabela da escala, largura de leitura) e criar a referência de todos os tokens.
+- [ ] **Componentes que faltam**, por prioridade: Item de lista, Grupo de botões, Drawer; depois, se algum sistema
+      pedir: Slider, Menu no topo, Menu de contexto, Área de rolagem, Painéis redimensionáveis, HoverCard, Kbd, Banner.
+- [ ] **Tema escuro** (v0.2): hoje `.dark` é cópia do claro; definir as cores e separar as camadas por cor.
+
 - [ ] **Pipelines de CI**: rascunhos prontos em `deploy/ci/` (GitLab e Gitea), não testados num servidor real.
       Ao saber o tipo do servidor: escolher o formato, cadastrar os segredos (`DS_DEPLOY_KEY`, `DS_DEPLOY_DESTINO`,
       `BOT_TOKEN`), criar o usuário-robô e testar a primeira publicação e o primeiro pedido automático.

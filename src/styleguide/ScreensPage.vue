@@ -26,6 +26,12 @@ const modelos = [
     to: '/exemplo/admin/administracao/usuarios',
   },
   {
+    nome: 'Tela de detalhe',
+    quando: 'Ver tudo sobre um registro: dados, vínculos e histórico, com as ações no topo. Abra um usuário na lista.',
+    usa: ['PageHeader', 'Card', 'Avatar', 'Badge', 'DataList', 'Timeline', 'Empty'],
+    to: '/exemplo/admin/administracao/usuarios/2',
+  },
+  {
     nome: 'Painel de indicadores',
     quando: 'Resumo com números, avisos e uma lista curta do que vem a seguir.',
     usa: ['StatCard', 'Alert', 'Table', 'Badge'],

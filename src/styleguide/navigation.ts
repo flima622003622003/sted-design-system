@@ -48,6 +48,9 @@ export const areas: NavArea[] = [
           { name: 'Contraste', href: '/styleguide/fundamentos#contraste' },
           { name: 'Tipografia', href: '/styleguide/fundamentos#tipografia' },
           { name: 'Raio', href: '/styleguide/fundamentos#raio' },
+          { name: 'Espaçamento', href: '/styleguide/fundamentos/espacamento' },
+          { name: 'Grid', href: '/styleguide/fundamentos/grid' },
+          { name: 'Superfícies', href: '/styleguide/fundamentos/superficies' },
           { name: 'Ícones', href: '/styleguide/fundamentos/icones' },
           { name: 'Componentes base', href: '/styleguide/fundamentos#componentes' },
         ],
@@ -93,6 +96,8 @@ export const areas: NavArea[] = [
           { name: 'Carregamento', href: '/styleguide/componentes/carregamento' },
           { name: 'Barra de progresso', href: '/styleguide/componentes/progresso' },
           { name: 'Estado vazio', href: '/styleguide/componentes/estado-vazio' },
+          { name: 'Lista de dados', href: '/styleguide/componentes/lista-de-dados' },
+          { name: 'Linha do tempo', href: '/styleguide/componentes/linha-do-tempo' },
         ]),
       },
       {

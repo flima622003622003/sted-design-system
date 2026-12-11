@@ -14,6 +14,8 @@ const props = defineProps<{
   status: 'estavel' | 'novo' | 'em-teste' | 'descontinuado'
   /** componente equivalente no PrimeVue */
   primevue?: string
+  /** exemplo largo (tabelas, gráficos): a área do exemplo usa a largura disponível; os textos continuam estreitos */
+  largo?: boolean
 }>()
 
 const abas = [
@@ -40,8 +42,8 @@ const status = computed(() => rotuloStatus[props.status])
 </script>
 
 <template>
-  <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-10 lg:px-10">
-    <header class="flex flex-col gap-3">
+  <div class="mx-auto flex flex-col gap-8 px-6 py-10 lg:px-10" :class="largo ? 'max-w-[96rem]' : 'max-w-5xl'">
+    <header class="flex w-full max-w-5xl flex-col gap-3">
       <p class="text-sm text-muted-foreground">Componentes · {{ grupo }}</p>
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-3xl font-semibold tracking-tight">{{ titulo }}</h1>
@@ -57,7 +59,7 @@ const status = computed(() => rotuloStatus[props.status])
       <slot name="exemplo" />
     </section>
 
-    <Tabs v-model="aba" class="gap-6">
+    <Tabs v-model="aba" class="w-full max-w-5xl gap-6">
       <TabsList class="w-full justify-start sm:w-auto">
         <TabsTrigger v-for="a in abas" :key="a.valor" :value="a.valor">{{ a.rotulo }}</TabsTrigger>
       </TabsList>

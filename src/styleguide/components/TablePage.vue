@@ -115,6 +115,7 @@ const codigoSimples = `<Table>
     grupo="Dados e mensagens"
     status="estavel"
     primevue="DataTable"
+    largo
     descricao="Table para poucas linhas fixas e DataTable (sobre o TanStack Table) para listas com busca, ordenação, paginação e ações por linha."
   >
     <template #exemplo>

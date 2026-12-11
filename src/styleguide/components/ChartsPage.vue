@@ -55,6 +55,7 @@ const dados = [
     grupo="Dados e mensagens"
     status="novo"
     primevue="Chart"
+    largo
     descricao="Barras, linhas e rosca com as cores do DS, números no formato brasileiro e os mesmos dados em tabela para quem não enxerga o desenho."
   >
     <template #exemplo>

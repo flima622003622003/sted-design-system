@@ -31,6 +31,13 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- Padrões: modelos agrupados por funcionalidade (Acesso, Início e painéis, Listas e registros, Formulários, Erros),
+  com cada grupo no menu lateral.
+- Padrões: **Entrada (login)** em dois modelos, centralizado (como o sistema de TCC) e dividido, com o mesmo
+  formulário na ordem dos sistemas da STED: usuário, senha, “Esqueci minha senha”, manter conectado, Entrar e links
+  do sistema. Erro único para usuário e senha, aviso de Caps Lock, botão ocupado ao entrar; “Sair” leva a ela e páginas de erro **Página não encontrada** (qualquer endereço desconhecido dentro do
+  sistema), **Sem permissão** e **Sistema fora do ar**. Novo padrão “Mensagens de erro”.
+- Toast (Sonner): área anunciada como “Notificações” e botão “Fechar aviso”, em português.
 - Padrões: modelo **Formulário em etapas** (inscrição em edital, item “Editais” do exemplo): validação por etapa,
   resumo de erros com links para os campos, foco no título de cada etapa, rascunho recuperado com aviso, revisão com
   “Alterar” e tela de envio com protocolo e próximos passos. Novo padrão “Formulário longo”.

@@ -1,13 +1,17 @@
 <script lang="ts" setup>
 // STED: ícones coloridos com os tokens semânticos (success / info / warning-strong / destructive).
 // O resto do toast segue o padrão do shadcn (fundo popover, borda, raio).
+// STED: rótulos em português para o leitor de tela ("Notificações", "Fechar aviso").
 import "vue-sonner/style.css"
 import type { ToasterProps } from "vue-sonner"
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon, XIcon } from "@lucide/vue"
 import { cn } from "@/lib/utils"
 import { Toaster as Sonner } from "vue-sonner"
 
-const props = defineProps<ToasterProps>()
+const props = withDefaults(defineProps<ToasterProps>(), {
+  containerAriaLabel: "Notificações",
+  toastOptions: () => ({ closeButtonAriaLabel: "Fechar aviso" }),
+})
 </script>
 
 <template>

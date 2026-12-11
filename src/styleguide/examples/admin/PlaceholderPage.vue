@@ -22,8 +22,7 @@ const titulo = computed(() => {
     <Construction class="size-8 text-muted-foreground" aria-hidden="true" />
     <p class="font-medium">Esta tela não tem modelo</p>
     <p class="max-w-md text-sm text-muted-foreground">
-      Os modelos prontos são: início com atalhos, lista com cadastro, lista com filtro e painel. Telas como esta
-      seguem os mesmos padrões.
+      Os modelos prontos estão em Padrões, no style guide. Telas como esta seguem os mesmos padrões.
     </p>
     <Button variant="outline" as-child><RouterLink :to="`${base}/administracao`">Voltar para Administração</RouterLink></Button>
   </div>

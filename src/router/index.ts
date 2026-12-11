@@ -6,6 +6,10 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', redirect: '/styleguide' },
+    // Entrada e sistema fora do ar: tela cheia, sem a estrutura do sistema
+    { path: '/exemplo/entrar', component: () => import('@/styleguide/examples/LoginCentralizadoPage.vue') },
+    { path: '/exemplo/entrar-dividido', component: () => import('@/styleguide/examples/LoginPage.vue') },
+    { path: '/exemplo/fora-do-ar', component: () => import('@/styleguide/examples/ForaDoArPage.vue') },
     // Modelos de tela (sistema de exemplo, dados fictícios) em tela cheia, com a estrutura da tela (AdminLayout)
     {
       path: '/exemplo/admin',
@@ -20,7 +24,10 @@ export const router = createRouter({
         { path: 'administracao/usuarios/:id', component: () => import('@/styleguide/examples/admin/UsuarioDetalhePage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }, { label: 'Usuários', to: '/exemplo/admin/administracao/usuarios' }, { label: 'Detalhe do usuário' }] } },
         { path: 'administracao/:secao', component: () => import('@/styleguide/examples/admin/PlaceholderPage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }] } },
         { path: 'dashboard', component: () => import('@/styleguide/examples/admin/DashboardPage.vue'), meta: { crumbs: [{ label: 'Dashboard' }] } },
+        { path: 'sem-permissao', component: () => import('@/styleguide/examples/admin/ErroPage.vue'), meta: { erro: 'sem-permissao', crumbs: [{ label: 'Acesso negado' }] } },
         { path: ':secao', component: () => import('@/styleguide/examples/admin/PlaceholderPage.vue') },
+        // qualquer outro endereço dentro do sistema: página não encontrada (com o menu, para a pessoa seguir)
+        { path: ':caminho(.*)*', component: () => import('@/styleguide/examples/admin/ErroPage.vue'), meta: { erro: 'nao-encontrada', crumbs: [{ label: 'Página não encontrada' }] } },
       ],
     },
     {

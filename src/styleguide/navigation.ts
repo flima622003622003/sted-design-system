@@ -121,7 +121,19 @@ export const areas: NavArea[] = [
     name: 'Padrões',
     href: '/styleguide/padroes',
     prefixos: ['/styleguide/padroes'],
-    sections: [{ items: [{ name: 'Modelos de tela', href: '/styleguide/padroes' }] }],
+    sections: [
+      {
+        items: [
+          { name: 'Modelos de tela', href: '/styleguide/padroes' },
+          { name: 'Acesso', href: '/styleguide/padroes#acesso' },
+          { name: 'Início e painéis', href: '/styleguide/padroes#inicio' },
+          { name: 'Listas e registros', href: '/styleguide/padroes#listas' },
+          { name: 'Formulários', href: '/styleguide/padroes#formularios' },
+          { name: 'Erros', href: '/styleguide/padroes#erros' },
+          { name: 'Padrões de comportamento', href: '/styleguide/padroes#comportamento' },
+        ],
+      },
+    ],
   },
   {
     name: 'Contribuir',

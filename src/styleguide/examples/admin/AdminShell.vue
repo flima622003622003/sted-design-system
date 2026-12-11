@@ -3,7 +3,6 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, SquareDashedMousePointer } from '@lucide/vue'
-import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
@@ -29,7 +28,7 @@ watch(mostrarComponentes, (v) => localStorage.setItem(CHAVE, v ? '1' : '0'))
     subtitle="Administração"
     :groups="adminGroups"
     :user="adminUser"
-    @logout="toast.info('Sair (exemplo)')"
+    @logout="router.push('/exemplo/entrar')"
     @profile="router.push(`${base}/conta`)"
   >
     <template #breadcrumb>

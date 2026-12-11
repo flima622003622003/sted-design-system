@@ -38,6 +38,12 @@ const modelos = [
     to: '/exemplo/admin/conta',
   },
   {
+    nome: 'Formulário em etapas',
+    quando: 'Cadastro longo dividido em partes (inscrição, matrícula): valida por etapa, resumo de erros, rascunho e revisão antes de enviar.',
+    usa: ['Stepper', 'Field', 'MaskedInput', 'DatePicker', 'Select', 'RadioGroup', 'FileUpload', 'DataList', 'Checkbox', 'Timeline'],
+    to: '/exemplo/admin/editais/inscricao',
+  },
+  {
     nome: 'Painel de indicadores',
     quando: 'Resumo com números, avisos e uma lista curta do que vem a seguir.',
     usa: ['StatCard', 'Alert', 'Table', 'Badge'],
@@ -49,6 +55,7 @@ const padroes = [
   { titulo: 'Mesma estrutura em todo sistema', texto: 'Menu lateral, barra superior e área de conteúdo iguais (AdminLayout); muda só o nome, o logo e o menu de cada sistema. O logo da STED assina o rodapé do menu.' },
   { titulo: 'Campo obrigatório', texto: '<FieldLabel required> mostra o *. Avise uma vez no formulário: "Campos com * são obrigatórios".' },
   { titulo: 'Salvar com validação', texto: 'Valide ao enviar, mostre a mensagem embaixo do campo e leve o foco ao primeiro erro. O modal só fecha se estiver tudo certo.' },
+  { titulo: 'Formulário longo', texto: 'Divida em etapas (Stepper) e valide uma por vez. Com erro, mostre um resumo no topo com links para cada campo e leve o foco a ele. Salve rascunho e revise antes de enviar.' },
   { titulo: 'Excluir', texto: 'Se dá para desfazer: execute e mostre toast com "Desfazer". Se não: AlertDialog dizendo o impacto (ex.: quantos registros dependem).' },
   { titulo: 'Botões só com ícone', texto: 'Sempre com aria-label e Tooltip. Botões repetidos ("Gerenciar") levam o nome do item para o leitor de tela.' },
   { titulo: 'Interruptor x caixa de seleção', texto: 'Switch quando o efeito é imediato; Checkbox quando há botão "Salvar".' },

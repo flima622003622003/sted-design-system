@@ -31,6 +31,9 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- Padrões: modelo **Formulário em etapas** (inscrição em edital, item “Editais” do exemplo): validação por etapa,
+  resumo de erros com links para os campos, foco no título de cada etapa, rascunho recuperado com aviso, revisão com
+  “Alterar” e tela de envio com protocolo e próximos passos. Novo padrão “Formulário longo”.
 - Padrões: modelo **Configurações e perfil** (Minha conta, aberta por “Meu perfil” no menu da conta): dados
   institucionais só para leitura, perfil e senha com botão Salvar e validação, avisos e acessibilidade que salvam na
   hora, sessões abertas com confirmação.

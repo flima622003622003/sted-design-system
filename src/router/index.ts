@@ -15,6 +15,7 @@ export const router = createRouter({
         { path: 'administracao', component: () => import('@/styleguide/examples/admin/AdministracaoPage.vue'), meta: { crumbs: [{ label: 'Administração' }] } },
         { path: 'administracao/modelos', component: () => import('@/styleguide/examples/admin/TemplatesPage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }, { label: 'Modelos de documento' }] } },
         { path: 'administracao/usuarios', component: () => import('@/styleguide/examples/admin/UsuariosPage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }, { label: 'Usuários' }] } },
+        { path: 'editais/inscricao', component: () => import('@/styleguide/examples/admin/InscricaoPage.vue'), meta: { crumbs: [{ label: 'Inscrição no Edital 12/2026' }] } },
         { path: 'conta', component: () => import('@/styleguide/examples/admin/MinhaContaPage.vue'), meta: { crumbs: [{ label: 'Minha conta' }] } },
         { path: 'administracao/usuarios/:id', component: () => import('@/styleguide/examples/admin/UsuarioDetalhePage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }, { label: 'Usuários', to: '/exemplo/admin/administracao/usuarios' }, { label: 'Detalhe do usuário' }] } },
         { path: 'administracao/:secao', component: () => import('@/styleguide/examples/admin/PlaceholderPage.vue'), meta: { crumbs: [{ label: 'Administração', to: '/exemplo/admin/administracao' }] } },

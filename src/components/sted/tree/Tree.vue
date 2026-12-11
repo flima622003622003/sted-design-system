@@ -51,7 +51,7 @@ const selecionados = computed<NoArvore | NoArvore[] | undefined>({
 </script>
 
 <template>
-  <TreeRoot
+  <TreeRoot data-ds="Tree"
     v-slot="{ flattenItems }"
     v-model="selecionados"
     v-model:expanded="expandidos"

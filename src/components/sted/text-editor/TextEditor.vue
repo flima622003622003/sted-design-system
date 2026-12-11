@@ -115,7 +115,7 @@ function aplicarLink() {
 </script>
 
 <template>
-  <div
+  <div data-ds="TextEditor"
     :class="cn(
       'overflow-hidden rounded-md border border-input bg-background shadow-xs transition-[color,box-shadow]',
       'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',

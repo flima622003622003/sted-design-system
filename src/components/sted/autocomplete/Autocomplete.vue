@@ -56,7 +56,7 @@ function aoDigitar(v: string) {
 </script>
 
 <template>
-  <ComboboxRoot
+  <ComboboxRoot data-ds="Autocomplete"
     v-model="escolhido"
     :ignore-filter="true"
     :disabled="disabled"

@@ -52,7 +52,7 @@ function escolher(r: DateRange) {
 </script>
 
 <template>
-  <DateRangeFieldRoot
+  <DateRangeFieldRoot data-ds="DateRangePicker"
     :id="id"
     v-slot="{ segments }"
     v-model="valor"

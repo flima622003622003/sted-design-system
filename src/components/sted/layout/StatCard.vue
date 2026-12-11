@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <Card class="gap-2">
+  <Card data-ds="StatCard" class="gap-2">
     <CardHeader class="flex flex-row items-center justify-between gap-2">
       <CardDescription>{{ label }}</CardDescription>
       <component :is="icon" v-if="icon" class="size-4 text-muted-foreground" aria-hidden="true" />

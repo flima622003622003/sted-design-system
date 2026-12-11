@@ -39,7 +39,7 @@ const initials = computed(() =>
 </script>
 
 <template>
-  <Sidebar collapsible="icon">
+  <Sidebar data-ds="AppSidebar" collapsible="icon">
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>

@@ -13,7 +13,7 @@ const visivel = ref(false)
 </script>
 
 <template>
-  <InputGroup>
+  <InputGroup data-ds="PasswordInput">
     <InputGroupInput v-bind="$attrs" v-model="model" :type="visivel ? 'text' : 'password'" />
     <InputGroupAddon align="inline-end">
       <InputGroupButton

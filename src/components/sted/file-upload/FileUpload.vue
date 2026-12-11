@@ -143,7 +143,7 @@ onBeforeUnmount(() => miniaturas.forEach((url) => URL.revokeObjectURL(url)))
 </script>
 
 <template>
-  <div :class="cn('flex flex-col gap-3', props.class)" data-slot="file-upload">
+  <div data-ds="FileUpload" :class="cn('flex flex-col gap-3', props.class)" data-slot="file-upload">
     <div
       class="relative flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-background px-6 py-8 text-center transition-colors has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50"
       :class="[

@@ -55,7 +55,7 @@ defineExpose({ table })
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div data-ds="DataTable" class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <InputGroup class="max-w-sm">
         <InputGroupInput

@@ -35,7 +35,7 @@ const linhas = computed(() => fatias.value.map((f) => [f.rotulo, fmt.value(f.val
 </script>
 
 <template>
-  <ChartFrame :titulo="titulo" :descricao="descricao" :legenda="[]" :colunas="['', 'Quantidade', '%']" :linhas="linhas">
+  <ChartFrame data-ds="DonutChart" :titulo="titulo" :descricao="descricao" :legenda="[]" :colunas="['', 'Quantidade', '%']" :linhas="linhas">
     <div class="flex flex-col items-center gap-6 sm:flex-row">
       <ChartContainer :config="config" class="relative aspect-square shrink-0" :style="{ width: `${altura}px`, height: `${altura}px` }">
         <VisSingleContainer :data="fatias" :height="altura">

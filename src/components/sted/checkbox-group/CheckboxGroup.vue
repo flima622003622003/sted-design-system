@@ -60,7 +60,7 @@ const grade = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3' }
 </script>
 
 <template>
-  <fieldset :class="cn('flex min-h-0 min-w-0 flex-col gap-3', props.class)" :disabled="desabilitado">
+  <fieldset data-ds="CheckboxGroup" :class="cn('flex min-h-0 min-w-0 flex-col gap-3', props.class)" :disabled="desabilitado">
     <legend :class="legendaVisivel ? 'mb-1 text-sm font-medium' : 'sr-only'">{{ legenda }}</legend>
 
     <div v-if="selecionarTodos || contador" class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">

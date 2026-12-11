@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<{
 </script>
 
 <template>
-  <img
+  <img data-ds="StedLogo"
     :src="props.variant === 'mono' ? mono : colorida"
     alt="STED – Superintendência de Tecnologias na Educação, Universidade Federal do Maranhão"
     width="547"

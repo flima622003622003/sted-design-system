@@ -12,7 +12,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div :class="cn('flex flex-wrap items-end justify-between gap-4', props.class)">
+  <div data-ds="PageHeader" :class="cn('flex flex-wrap items-end justify-between gap-4', props.class)">
     <div class="flex min-w-0 flex-col gap-1">
       <component :is="as ?? 'h1'" class="text-2xl font-semibold tracking-tight">{{ title }}</component>
       <p v-if="description || $slots.description" class="text-muted-foreground">

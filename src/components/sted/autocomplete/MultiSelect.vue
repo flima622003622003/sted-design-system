@@ -45,7 +45,7 @@ function aoApagar(e: KeyboardEvent) {
 </script>
 
 <template>
-  <ComboboxRoot
+  <ComboboxRoot data-ds="MultiSelect"
     v-model="model"
     multiple
     :ignore-filter="true"

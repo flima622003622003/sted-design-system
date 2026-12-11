@@ -33,7 +33,7 @@ const valor = computed<Time | undefined>({
 </script>
 
 <template>
-  <TimeFieldRoot
+  <TimeFieldRoot data-ds="TimePicker"
     :id="id"
     v-slot="{ segments }"
     v-model="valor"

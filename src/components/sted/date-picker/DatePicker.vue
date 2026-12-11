@@ -56,7 +56,7 @@ function escolher(d: DateValue | undefined) {
 </script>
 
 <template>
-  <DateFieldRoot
+  <DateFieldRoot data-ds="DatePicker"
     :id="id"
     v-slot="{ segments }"
     v-model="valor"

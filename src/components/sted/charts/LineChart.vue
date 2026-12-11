@@ -32,7 +32,7 @@ const linhas = computed(() => props.dados.map((d) => [String(d[props.indice]), .
 </script>
 
 <template>
-  <ChartFrame :titulo="titulo" :descricao="descricao" :legenda="series.map((s) => ({ rotulo: s.rotulo, cor: s.cor }))" :colunas="colunas" :linhas="linhas">
+  <ChartFrame data-ds="LineChart" :titulo="titulo" :descricao="descricao" :legenda="series.map((s) => ({ rotulo: s.rotulo, cor: s.cor }))" :colunas="colunas" :linhas="linhas">
     <ChartContainer :config="config" class="aspect-auto" :style="{ height: `${altura}px` }" cursor>
       <VisXYContainer :data="dados" :padding="{ top: 8 }">
         <VisArea v-if="area && series.length === 1" :x="(_: Linha, i: number) => i" :y="y[0]" :color="cores[0]" :opacity="0.15" />

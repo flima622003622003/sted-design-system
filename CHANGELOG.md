@@ -31,6 +31,10 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- Telas de exemplo: modo **Mostrar componentes** (botão no topo). Contorna cada componente do DS com o nome e link
+  para a página no style guide; os de dentro aparecem ao passar o mouse; com uma janela aberta, só os dela. Painel
+  "Componentes nesta tela" com a lista e links (caminho para teclado e leitor de tela).
+- Componentes do DS (`src/components/sted`) com o atributo `data-ds="<Nome>"` na raiz, usado por esse modo.
 - `CheckboxGroup` (Grupo de caixas de seleção): legenda, “Selecionar todos” com estado misto, contador e até 3
   colunas; nasceu da janela de Campos do exemplo administrativo, que passa a usá-lo.
 - `npm run a11y`: verificação automática de acessibilidade (axe-core) em todas as páginas do style guide. Corrigidos

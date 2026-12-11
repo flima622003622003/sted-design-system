@@ -50,7 +50,7 @@ async function aoDigitar(e: Event) {
 </script>
 
 <template>
-  <Input
+  <Input data-ds="MaskedInput"
     v-bind="$attrs"
     :model-value="exibido"
     :inputmode="soNumeros ? 'numeric' : 'text'"

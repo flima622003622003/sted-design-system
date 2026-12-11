@@ -2,6 +2,10 @@
 // Componente novo: adicione o item na área "Componentes" (e a rota em src/router/index.ts).
 import { paginasGuia } from './guia'
 
+// Componentes: cada grupo em ordem alfabética (pt-BR, sem diferenciar acento), mesmo quando um item novo entra no fim
+const alfabetica = <T extends { name: string }>(itens: T[]) =>
+  [...itens].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }))
+
 export interface NavItem {
   name: string
   href: string
@@ -57,7 +61,7 @@ export const areas: NavArea[] = [
     sections: [
       {
         title: 'Formulários',
-        items: [
+        items: alfabetica([
           { name: 'Input e validação', href: '/styleguide/componentes/input' },
           { name: 'Textarea', href: '/styleguide/componentes/textarea' },
           { name: 'Botão', href: '/styleguide/componentes/botao' },
@@ -70,16 +74,17 @@ export const areas: NavArea[] = [
           { name: 'Código de verificação', href: '/styleguide/componentes/codigo-de-verificacao' },
           { name: 'Grupo de alternância', href: '/styleguide/componentes/grupo-alternancia' },
           { name: 'Checkbox, Radio e Switch', href: '/styleguide/componentes/escolhas' },
+          { name: 'Grupo de caixas de seleção', href: '/styleguide/componentes/grupo-de-caixas' },
           { name: 'Seletor de data', href: '/styleguide/componentes/data' },
           { name: 'Período e hora', href: '/styleguide/componentes/periodo-e-hora' },
           { name: 'Calendário', href: '/styleguide/componentes/calendario' },
           { name: 'Envio de arquivo', href: '/styleguide/componentes/envio-de-arquivo' },
           { name: 'Editor de texto', href: '/styleguide/componentes/editor-de-texto' },
-        ],
+        ]),
       },
       {
         title: 'Dados e mensagens',
-        items: [
+        items: alfabetica([
           { name: 'Tabela', href: '/styleguide/componentes/tabela' },
           { name: 'Badge, Alert, Tooltip e Toast', href: '/styleguide/componentes/feedback' },
           { name: 'Gráficos', href: '/styleguide/componentes/graficos' },
@@ -88,11 +93,11 @@ export const areas: NavArea[] = [
           { name: 'Carregamento', href: '/styleguide/componentes/carregamento' },
           { name: 'Barra de progresso', href: '/styleguide/componentes/progresso' },
           { name: 'Estado vazio', href: '/styleguide/componentes/estado-vazio' },
-        ],
+        ]),
       },
       {
         title: 'Navegação e estrutura',
-        items: [
+        items: alfabetica([
           { name: 'Dialog e DropdownMenu', href: '/styleguide/componentes/sobreposicoes' },
           { name: 'Breadcrumb, Tabs e Stepper', href: '/styleguide/componentes/navegacao' },
           { name: 'Acordeão', href: '/styleguide/componentes/acordeao' },
@@ -103,7 +108,7 @@ export const areas: NavArea[] = [
           { name: 'Rótulo e separador', href: '/styleguide/componentes/rotulo-e-separador' },
           { name: 'Árvore', href: '/styleguide/componentes/arvore' },
           { name: 'Estrutura da tela', href: '/styleguide/componentes/layout' },
-        ],
+        ]),
       },
     ],
   },

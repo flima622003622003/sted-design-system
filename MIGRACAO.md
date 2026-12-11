@@ -381,6 +381,7 @@ atual, com altura mínima de 36 px, sobre fundo claro.
 | `Divider` | `Separator` | |
 | `InputOtp` | `PinInput` (com `otp`) | |
 | `Chips` / `AutoComplete` multiple livre | `TagsInput` | |
+| Vários `Checkbox` com o mesmo `v-model` | `CheckboxGroup` | legenda, “Selecionar todos” e contador |
 | `Panel` / `Fieldset` com `toggleable` | `Collapsible` | |
 
 Componentes PrimeVue sem equivalente no DS (por exemplo `Slider`, `Carousel`, `ContextMenu`, `Menubar`):

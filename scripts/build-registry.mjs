@@ -129,6 +129,7 @@ const items = [
   ),
   composicao('charts', 'Gráficos', 'BarChart, LineChart e DonutChart (unovis): cores chart-1…5, pt-BR, dados também em tabela.'),
   composicao('command-palette', 'Busca rápida', 'CommandPalette: Ctrl+K abre de qualquer tela; busca telas e ações sem acento.'),
+  composicao('checkbox-group', 'Grupo de caixas de seleção', 'CheckboxGroup: legenda, Selecionar todos (estado misto), contador e colunas.'),
   composicao('tree', 'Árvore', 'Tree (Reka UI): hierarquia com seleção única ou múltipla e navegação por teclado.'),
   {
     name: 'sted-atualizar',

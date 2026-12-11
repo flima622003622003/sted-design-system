@@ -31,6 +31,8 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- `CheckboxGroup` (Grupo de caixas de seleção): legenda, “Selecionar todos” com estado misto, contador e até 3
+  colunas; nasceu da janela de Campos do exemplo administrativo, que passa a usá-lo.
 - `npm run a11y`: verificação automática de acessibilidade (axe-core) em todas as páginas do style guide. Corrigidos
   os problemas que ela encontrou: segmentos de data e hora com alvo de 24 px, seletores de mês e ano do calendário
   com nome, nome dos botões da página de ícones e do Stepper.

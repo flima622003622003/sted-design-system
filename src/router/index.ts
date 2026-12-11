@@ -33,6 +33,7 @@ export const router = createRouter({
         { path: 'componentes/input', name: 'input', component: () => import('@/styleguide/components/InputPage.vue') },
         { path: 'componentes/textarea', name: 'textarea', component: () => import('@/styleguide/components/TextareaPage.vue') },
         { path: 'componentes/select', name: 'select', component: () => import('@/styleguide/components/SelectPage.vue') },
+        { path: 'componentes/grupo-de-caixas', name: 'grupo-de-caixas', component: () => import('@/styleguide/components/CheckboxGroupPage.vue') },
         { path: 'componentes/escolhas', name: 'escolhas', component: () => import('@/styleguide/components/ChoicesPage.vue') },
         { path: 'componentes/tabela', name: 'tabela', component: () => import('@/styleguide/components/TablePage.vue') },
         { path: 'componentes/feedback', name: 'feedback', component: () => import('@/styleguide/components/FeedbackPage.vue') },

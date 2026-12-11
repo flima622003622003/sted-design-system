@@ -25,10 +25,10 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Técnicas (comigo, quando houver o que falta)
 
-- [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): Configurações e perfil → Formulário em etapas
+- [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): Formulário em etapas
       (inscrição em edital, com rascunho e revisão) → Login e páginas de erro (não encontrada, sem permissão, fora do
       ar) → Landing page (só se houver portal público). Feitos: fundamentos Espaçamento, Grid e Superfícies; Tela de
-      detalhe com DataList e Timeline.
+      detalhe com DataList e Timeline; Configurações e perfil.
 - [ ] **Fundamentos ainda sem página**: Movimento (duração, curva, reduzir movimento), Foco, Escrita (voz e tom);
       completar Tipografia (tabela da escala, largura de leitura) e criar a referência de todos os tokens.
 - [ ] **Componentes que faltam**, por prioridade: Item de lista, Grupo de botões, Drawer; depois, se algum sistema

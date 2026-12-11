@@ -33,6 +33,10 @@ for (const m of nav.matchAll(/href: '(\/styleguide[^'#]*)/g)) enderecos.add(m[1]
 // páginas do guia (Começar) vêm de guia.ts
 const guia = readFileSync(`${raiz}src/styleguide/guia.ts`, 'utf8')
 for (const m of guia.matchAll(/\{ slug: '([^']*)'/g)) enderecos.add(`/styleguide/comecar${m[1] ? `/${m[1]}` : ''}`)
+// telas de exemplo (Padrões): os endereços vêm do catálogo; a tela de conta tem abas no endereço
+const catalogo = readFileSync(`${raiz}src/styleguide/ScreensPage.vue`, 'utf8')
+for (const m of catalogo.matchAll(/to: '(\/exemplo[^']*)'/g)) enderecos.add(m[1])
+for (const a of ['notificacoes', 'acessibilidade', 'seguranca']) enderecos.add(`/exemplo/admin/conta?aba=${a}`)
 const paginas = [...enderecos].filter((e) => !filtro || e.includes(filtro))
 
 // páginas de componente têm abas: testa cada uma

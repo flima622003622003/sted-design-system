@@ -32,6 +32,12 @@ const modelos = [
     to: '/exemplo/admin/administracao/usuarios/2',
   },
   {
+    nome: 'Configurações e perfil',
+    quando: 'Dados da pessoa, avisos e preferências. Switch salva na hora; texto tem botão Salvar. Abra pelo menu da conta (Meu perfil).',
+    usa: ['Tabs', 'DataList', 'Field', 'MaskedInput', 'PasswordInput', 'Switch', 'RadioGroup', 'ToggleGroup', 'AlertDialog', 'Toast'],
+    to: '/exemplo/admin/conta',
+  },
+  {
     nome: 'Painel de indicadores',
     quando: 'Resumo com números, avisos e uma lista curta do que vem a seguir.',
     usa: ['StatCard', 'Alert', 'Table', 'Badge'],
@@ -67,7 +73,7 @@ const padroes = [
         <li v-for="m in modelos" :key="m.nome" class="flex">
           <Card class="w-full">
             <CardHeader>
-              <CardTitle><h3>{{ m.nome }}</h3></CardTitle>
+              <CardTitle>{{ m.nome }}</CardTitle>
               <CardDescription>{{ m.quando }}</CardDescription>
             </CardHeader>
             <CardContent class="flex flex-wrap gap-1.5">

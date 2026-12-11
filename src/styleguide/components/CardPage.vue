@@ -103,7 +103,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
       <section>
         <h2>O que a tela precisa fazer</h2>
         <ul class="lista">
-          <li><code>CardTitle</code> é um <code>h3</code>: a página precisa ter um <code>h2</code> acima dos cards (o título da seção).</li>
+          <li><code>CardTitle</code> é um <code>h3</code> por padrão: a página precisa ter um <code>h2</code> acima dos cards. Quando o card é ele mesmo a seção, logo abaixo do título da página, use <code>&lt;CardTitle as="h2"&gt;</code> para não pular nível. Nunca coloque um título dentro do <code>CardTitle</code>.</li>
           <li>Botões repetidos em vários cards precisam de nome único (“Mais ações do edital 12/2026”).</li>
           <li>Cards em grade de mesma natureza: envolva numa lista (<code>ul</code>/<code>li</code>).</li>
         </ul>

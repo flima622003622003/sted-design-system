@@ -31,6 +31,11 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Todas as páginas de componentes no formato de abas, com a aba Acessibilidade; novas páginas: Tags, Código de
   verificação (`PinInput`), Seção recolhível (`Collapsible`); Select nativo documentado na página do Select.
 - Estrutura da tela: link “Pular para o conteúdo”, menu marcado como navegação e contador lido junto do nome.
+- Padrões: modelo **Configurações e perfil** (Minha conta, aberta por “Meu perfil” no menu da conta): dados
+  institucionais só para leitura, perfil e senha com botão Salvar e validação, avisos e acessibilidade que salvam na
+  hora, sessões abertas com confirmação.
+- `CardTitle`: prop `as` (h2, h3, h4, div) para não pular nível de título; padrão continua h3.
+- `npm run a11y` passa a verificar também as telas de exemplo (Padrões), com as abas da tela de conta.
 - Fundamentos: páginas de **Espaçamento** (escala e onde cada espaço é usado), **Grid** (pontos de quebra, estrutura
   da tela, larguras, grades comuns) e **Superfícies** (camadas, borda e sombra, sobreposição, tema escuro).
 - `DataList` (Lista de dados) e `Timeline` (Linha do tempo), com páginas no style guide.

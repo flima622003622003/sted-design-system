@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Estrutura da tela do exemplo: AdminLayout + breadcrumb vindo do meta da rota
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, SquareDashedMousePointer } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,7 @@ import { adminGroups, adminUser, base } from '../adminNav'
 import InspetorComponentes from '../inspetor/InspetorComponentes.vue'
 
 const route = useRoute()
+const router = useRouter()
 type Crumb = { label: string; to?: string }
 const crumbs = computed(() => (route.meta.crumbs as Crumb[] | undefined) ?? [])
 
@@ -29,7 +30,7 @@ watch(mostrarComponentes, (v) => localStorage.setItem(CHAVE, v ? '1' : '0'))
     :groups="adminGroups"
     :user="adminUser"
     @logout="toast.info('Sair (exemplo)')"
-    @profile="toast.info('Meu perfil (exemplo)')"
+    @profile="router.push(`${base}/conta`)"
   >
     <template #breadcrumb>
       <Breadcrumb>

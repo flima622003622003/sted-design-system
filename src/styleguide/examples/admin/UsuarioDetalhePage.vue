@@ -54,7 +54,7 @@ function salvo(u: Usuario) {
           <CardHeader class="flex flex-row items-center gap-4">
             <Avatar class="size-12"><AvatarFallback class="text-base">{{ iniciais }}</AvatarFallback></Avatar>
             <div class="flex min-w-0 flex-col gap-1">
-              <CardTitle>Dados pessoais</CardTitle>
+              <CardTitle as="h2">Dados pessoais</CardTitle>
               <div class="flex flex-wrap items-center gap-2">
                 <Badge :variant="ativo ? 'success' : 'secondary'">{{ ativo ? 'Ativo' : 'Inativo' }}</Badge>
                 <Badge variant="outline">{{ usuario.perfil }}</Badge>
@@ -80,7 +80,7 @@ function salvo(u: Usuario) {
         </Card>
 
         <Card>
-          <CardHeader><CardTitle>Vínculo</CardTitle></CardHeader>
+          <CardHeader><CardTitle as="h2">Vínculo</CardTitle></CardHeader>
           <CardContent>
             <DataList disposicao="lado">
               <DataListItem rotulo="Curso" :valor="usuario.curso" />
@@ -93,7 +93,7 @@ function salvo(u: Usuario) {
       </div>
 
       <Card class="self-start">
-        <CardHeader><CardTitle>Histórico</CardTitle></CardHeader>
+        <CardHeader><CardTitle as="h2">Histórico</CardTitle></CardHeader>
         <CardContent>
           <Timeline :eventos="historico" />
         </CardContent>

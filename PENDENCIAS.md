@@ -36,8 +36,10 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
       prop opcional de item ativo vindo do servidor (`item.ativo`) e link comum (`<a href>`) quando não houver
       vue-router; também não renderizar o próprio `<main id="conteudo">` quando a página já tiver um. Até lá, o Tutoria
       usa uma casca com as mesmas peças (`resources/js/CascaSted.vue` na cópia `ava-tutoria-ds`).
-- [ ] **Popover fora do sistema-modelo**: o componente existe no DS, mas o `sistema-modelo` não o traz; quem copia
-      do modelo fica sem ele (aconteceu no Tutoria).
+- [x] **Popover fora do sistema-modelo** (2026-12-12): resolvido ao atualizar o modelo pelo robô (`--forcar`), que
+      trouxe todos os componentes atuais do DS e o layout novo (barra superior com logo da STED e nome do sistema).
+- [ ] **`BreadcrumbEllipsis` e `PaginationEllipsis`** ainda usam o nome antigo `MoreHorizontal` (o verificador não olha
+      `components/ui`). O `BreadcrumbEllipsis` já tem alteração da STED (tradução); trocar para `Ellipsis` nos dois.
 - [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): falta só a Landing page (só se houver
       portal público). Feitos: fundamentos Espaçamento, Grid e Superfícies; Tela de detalhe com DataList e Timeline;
       Configurações e perfil; Formulário em etapas; Login e páginas de erro.

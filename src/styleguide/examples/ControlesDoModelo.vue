@@ -25,10 +25,10 @@ watch(mostrarComponentes, (v) => localStorage.setItem(CHAVE, v ? '1' : '0'))
       : 'contents'"
   >
     <Button variant="ghost" size="sm" :aria-pressed="mostrarComponentes" :class="mostrarComponentes && 'bg-accent text-accent-foreground'" @click="mostrarComponentes = !mostrarComponentes">
-      <SquareDashedMousePointer /> Mostrar componentes
+      <SquareDashedMousePointer /> <span :class="!flutuante && 'max-sm:sr-only'">Mostrar componentes</span>
     </Button>
     <Button variant="ghost" size="sm" as-child>
-      <RouterLink to="/styleguide/padroes"><ArrowLeft /> Voltar aos modelos</RouterLink>
+      <RouterLink to="/styleguide/padroes"><ArrowLeft /> <span :class="!flutuante && 'max-sm:sr-only'">Voltar aos modelos</span></RouterLink>
     </Button>
   </div>
   <Teleport to="body">

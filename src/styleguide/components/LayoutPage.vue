@@ -3,7 +3,6 @@ import { ArrowRight, BookOpenText, CalendarClock, Plus } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { StedLogo } from '@/components/sted/brand'
 import { PageHeader, StatCard } from '@/components/sted/layout'
-import logoExemplo from '@/styleguide/examples/assets/sistema-exemplo-logo.png'
 import ComponentDoc from '../doc/ComponentDoc.vue'
 import CodeBlock from '../doc/CodeBlock.vue'
 import DoDont from '../doc/DoDont.vue'
@@ -12,7 +11,6 @@ const codigoLayout = `<!-- layouts/SistemaLayout.vue: rota-pai das telas interna
 <script setup lang="ts">
 import { FileText, Inbox, LayoutDashboard } from '@lucide/vue'
 import { AdminLayout, type NavGroup } from '@/components/sted/layout'
-import logo from '@/assets/logo-do-sistema.png'   // quadrado, mínimo 64×64
 
 const menu: NavGroup[] = [
   { items: [{ title: 'Painel', to: '/admin', icon: LayoutDashboard }] },
@@ -24,7 +22,7 @@ const menu: NavGroup[] = [
 <\/script>
 
 <template>
-  <AdminLayout system="Nome do sistema" subtitle="Administração" :logo="{ src: logo }" :groups="menu" :user="usuario" @logout="sair">
+  <AdminLayout system="Nome do sistema" subtitle="Administração" :groups="menu" :user="usuario" @logout="sair">
     <template #breadcrumb><Breadcrumb>…</Breadcrumb></template>
     <RouterView />
   </AdminLayout>
@@ -61,13 +59,13 @@ const codigoPagina = `<PageHeader title="Modelos de documento" description="Estr
         </div>
         <div class="flex flex-wrap items-center gap-6">
           <div class="flex items-center gap-2 rounded-md border p-3">
-            <img :src="logoExemplo" alt="" class="size-8 rounded-lg" />
-            <span class="grid text-sm leading-tight">
+            <StedLogo class="h-8" />
+            <span class="h-6 w-px bg-border" aria-hidden="true" />
+            <span class="flex items-baseline gap-2 text-sm">
               <span class="font-semibold">Sistema de exemplo</span>
-              <span class="text-xs text-muted-foreground">Administração</span>
+              <span class="text-muted-foreground">Administração</span>
             </span>
           </div>
-          <div class="rounded-md border p-3"><StedLogo class="h-9" /></div>
           <Button as-child variant="outline">
             <RouterLink to="/styleguide/padroes">Ver a estrutura completa nos modelos de tela <ArrowRight /></RouterLink>
           </Button>
@@ -81,8 +79,8 @@ const codigoPagina = `<PageHeader title="Modelos de documento" description="Estr
         <table>
           <thead><tr><th>Parte</th><th>O que vai nela</th></tr></thead>
           <tbody>
-            <tr><td><strong>Menu lateral</strong> (AppSidebar)</td><td>Logo e nome do sistema no topo; grupos de telas com ícone e contador de pendências; logo da STED e conta do usuário no rodapé. Recolhe para ícones (botão ou <kbd>Ctrl</kbd>+<kbd>B</kbd>); no celular vira gaveta.</td></tr>
-            <tr><td><strong>Barra superior</strong></td><td>Botão de recolher o menu, Breadcrumb e, à direita, ações globais (busca rápida, notificações).</td></tr>
+            <tr><td><strong>Menu lateral</strong> (AppSidebar)</td><td>Grupos de telas com ícone e contador de pendências; conta do usuário no rodapé. Recolhe para ícones (botão ou <kbd>Ctrl</kbd>+<kbd>B</kbd>); no celular vira gaveta.</td></tr>
+            <tr><td><strong>Barra superior</strong></td><td>Ocupa a largura toda, acima do menu: botão de recolher o menu, logo da STED, nome do sistema em negrito (com complemento opcional, como “Administração”), Breadcrumb (some em telas estreitas) e, à direita, ações globais (busca rápida, notificações). No celular fica só o botão e o nome.</td></tr>
             <tr><td><strong>PageHeader</strong></td><td>Título da página (o único <code>h1</code>), descrição curta e ações principais à direita.</td></tr>
             <tr><td><strong>StatCard</strong></td><td>Indicador do painel: número, rótulo e uma linha de contexto.</td></tr>
           </tbody>
@@ -91,7 +89,7 @@ const codigoPagina = `<PageHeader title="Modelos de documento" description="Estr
       <section>
         <h2>Marca</h2>
         <ul class="lista">
-          <li>Logo do sistema: imagem quadrada, mínimo 64×64 px, com fundo próprio (aparece com o menu recolhido). Sem logo, o menu mostra o selo “STED”.</li>
+          <li>Os sistemas não têm logo próprio na estrutura da tela: a identidade é o nome do sistema, em negrito ao lado do logo da STED. Assim todos os sistemas ficam com a mesma cara.</li>
           <li>Logo da STED: versão horizontal, colorida ou monocromática, sempre sobre fundo claro, altura mínima 36 px. Não recolorir nem distorcer.</li>
         </ul>
       </section>

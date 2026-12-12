@@ -25,6 +25,9 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - `sted-verificar` avisa (sem falhar) quando um import de `@lucide/vue` usa nome antigo de ícone e diz o nome atual.
 
 ### Componentes
+- Estrutura da tela: **barra superior de largura total** com botão de recolher, logo da STED e nome do sistema em
+  negrito (à vista com o menu recolhido e no celular); o menu lateral fica abaixo dela e o breadcrumb some em telas
+  estreitas. Sai o logo próprio por sistema (prop `logo` e tipo `SystemLogo` removidos).
 - Formulários: Input, Textarea, Select, InputGroup, Field (com `FieldLabel required` e `FieldMessage` de erro,
   sucesso, alerta e informação), Checkbox, RadioGroup, Switch, `PasswordInput`.
 - Dados e feedback: Table, `DataTable` (busca, ordenação, paginação), Badge, Alert, Tooltip, Toast.

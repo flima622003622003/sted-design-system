@@ -18,6 +18,7 @@ Base: **shadcn-vue** + style guide do Figma `TCC_STED` + método de 3 prompts de
 | 2026-12-10 | Visual | **(b) visual padrão do shadcn-vue; da STED só cores (Figma) e fonte Rawline** |
 | 2026-12-10 | Obrigatório | `<FieldLabel required>` mostra * (aria-hidden); controle com `required`/`aria-required` |
 | 2026-12-10 | Marca | Cada sistema tem logo próprio no menu; logo horizontal da STED sempre no rodapé do menu |
+| 2026-12-12 | Marca | Barra superior de largura total: botão de recolher + **logo da STED + nome do sistema em negrito**; sem logo próprio por sistema (era: logo e nome do sistema no topo do menu, logo da STED no rodapé) |
 | 2026-12-10 | Escopo | DS serve a qualquer sistema STED; exemplos de tela são genéricos, não do EditorTCC |
 
 ## Arquitetura

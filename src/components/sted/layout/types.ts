@@ -19,11 +19,3 @@ export interface SystemUser {
   email: string
   role?: string
 }
-
-/**
- * Logo próprio do sistema: imagem quadrada (mín. 64×64), aparece também com o menu recolhido.
- * Fica ao lado do nome do sistema, por isso é decorativa (alt vazio): o nome já é lido.
- */
-export interface SystemLogo {
-  src: string
-}

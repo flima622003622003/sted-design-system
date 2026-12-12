@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // STED: menu lateral padrão dos sistemas STED, montado com o Sidebar do shadcn-vue (sem estilo próprio).
-// Cabeçalho = logo do sistema (ou selo STED, se o sistema não tiver) + nome; grupos de navegação;
-// rodapé = logo da STED (sempre, some com o menu recolhido) + usuário com menu de conta.
+// Grupos de navegação; rodapé = usuário com menu de conta. A marca da STED e o nome do sistema ficam na barra
+// superior (AdminLayout), à vista mesmo com o menu recolhido; no celular, repetem-se no topo da gaveta do menu.
 import { ChevronsUpDown, LogOut, UserRound } from '@lucide/vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
@@ -13,22 +13,20 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
   SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarRail,
 } from '@/components/ui/sidebar'
+import { useSidebar } from '@/components/ui/sidebar'
 import { StedLogo } from '@/components/sted/brand'
-import type { NavGroup, SystemLogo, SystemUser } from './types'
+import type { NavGroup, SystemUser } from './types'
 
 const props = defineProps<{
-  /** Nome do sistema, ex.: "Portal do Aluno", "Sistema de Eventos" */
+  /** Nome do sistema: aparece no topo da gaveta do menu, no celular */
   system: string
-  /** Linha abaixo do nome, ex.: "Administração" */
-  subtitle?: string
   groups: NavGroup[]
   user: SystemUser
-  /** Logo do sistema. Sem ele, aparece o selo STED. */
-  logo?: SystemLogo
 }>()
 
 const emit = defineEmits<{ logout: []; profile: [] }>()
 
+const { isMobile } = useSidebar()
 const route = useRoute()
 // Item ativo = rota atual ou uma rota filha dela
 const isActive = (to: string) => route.path === to || route.path.startsWith(to + '/')
@@ -40,34 +38,11 @@ const initials = computed(() =>
 
 <template>
   <Sidebar data-ds="AppSidebar" collapsible="icon">
-    <SidebarHeader>
-      <SidebarMenu>
-        <SidebarMenuItem>
-          <SidebarMenuButton size="lg" as-child>
-            <RouterLink :to="groups[0]?.items[0]?.to ?? '/'">
-              <img
-                v-if="logo"
-                :src="logo.src"
-                alt=""
-                class="aspect-square size-8 shrink-0 rounded-lg object-contain"
-              />
-              <div
-                v-else
-                class="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-[0.625rem] font-bold text-sidebar-primary-foreground"
-                aria-hidden="true"
-              >
-                STED
-              </div>
-              <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="truncate font-semibold">{{ system }}</span>
-                <span v-if="subtitle" class="truncate text-xs text-muted-foreground">{{ subtitle }}</span>
-              </div>
-            </RouterLink>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      </SidebarMenu>
+    <!-- STED: no celular a barra superior mostra só o nome; a gaveta traz a marca da STED e o nome do sistema -->
+    <SidebarHeader v-if="isMobile" class="gap-3 border-b px-4 py-4">
+      <StedLogo class="h-9" />
+      <p class="text-sm font-semibold">{{ system }}</p>
     </SidebarHeader>
-
     <SidebarContent>
       <!-- STED: o menu é uma região de navegação com nome, para o leitor de tela pular direto para ela -->
       <nav aria-label="Menu do sistema" class="contents">
@@ -93,9 +68,6 @@ const initials = computed(() =>
     </SidebarContent>
 
     <SidebarFooter>
-      <div class="border-t px-2 pt-3 pb-1 group-data-[collapsible=icon]:hidden">
-        <StedLogo class="h-9" />
-      </div>
       <SidebarMenu>
         <SidebarMenuItem>
           <DropdownMenu>

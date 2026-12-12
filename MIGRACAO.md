@@ -236,7 +236,6 @@ import { Toaster } from '@/components/ui/sonner'
 <script setup lang="ts">
 import { Users, LayoutDashboard } from '@lucide/vue'
 import { AdminLayout, type NavGroup, type SystemUser } from '@/components/sted/layout'
-import logo from '@/assets/logo-do-sistema.png' // quadrado, mínimo 64×64 (opcional)
 
 const groups: NavGroup[] = [{ items: [
   { title: 'Painel', to: '/painel', icon: LayoutDashboard },
@@ -248,7 +247,7 @@ function abrirPerfil() { /* ir para o perfil */ }
 </script>
 
 <template>
-  <AdminLayout system="Nome do sistema" :logo="{ src: logo }" :groups="groups" :user="user"
+  <AdminLayout system="Nome do sistema" :groups="groups" :user="user"
                @logout="sair" @profile="abrirPerfil">
     <RouterView />
   </AdminLayout>
@@ -259,7 +258,7 @@ Cada tela começa com `PageHeader` (é o único `h1`). Siga os modelos em `$DS/s
 
 ### 6. Conferir
 
-`npm run build` deve passar sem erros. Na tela: botão principal vinho, fonte Rawline, logo da STED no rodapé do menu.
+`npm run build` deve passar sem erros. Na tela: botão principal vinho, fonte Rawline, logo da STED e nome do sistema na barra superior.
 
 ---
 
@@ -316,8 +315,8 @@ Funciona com **PrimeVue 4** (`@primeuix/themes` ou o antigo `@primevue/themes`) 
 O que a ponte **não** muda: o desenho dos componentes do PrimeVue continua o dele (o tema Aura). O sistema fica com
 as cores e a fonte da STED, não com o visual do shadcn. Isso é aceitável durante a transição.
 
-Logo da STED: até a estrutura da tela ser migrada, coloque `public/brand/sted-horizontal.png` no rodapé do menu
-atual, com altura mínima de 36 px, sobre fundo claro.
+Logo da STED: até a estrutura da tela ser migrada, coloque `public/brand/sted-horizontal.png` na barra
+superior atual, ao lado do nome do sistema, com altura mínima de 36 px, sobre fundo claro.
 
 ### Etapa 2: migrar para shadcn-vue, tela a tela
 

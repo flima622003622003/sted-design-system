@@ -2,7 +2,7 @@
 // Fundamentos → Ícones: biblioteca, tamanhos, cor, acessibilidade e os ícones padrão de cada conceito.
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Check, Copy, Search, Trash2 } from '@lucide/vue'
+import { Check, Copy, Search, Trash } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -46,15 +46,15 @@ const tamanhos = [
   { px: 24, classe: 'size-6', uso: 'Destaques: estado vazio, área de envio, atalhos da página inicial' },
 ]
 
-const codigo = `import { Trash2 } from '@lucide/vue'
+const codigo = `import { Trash } from '@lucide/vue'
 
 <!-- ícone + texto: o ícone é decoração -->
-<Button variant="destructive"><Trash2 aria-hidden="true" /> Excluir</Button>
+<Button variant="destructive"><Trash aria-hidden="true" /> Excluir</Button>
 
 <!-- só ícone: nome no aria-label e dica visível (Tooltip) -->
 <Tooltip>
   <TooltipTrigger as-child>
-    <Button variant="ghost" size="icon" aria-label="Excluir modelo"><Trash2 /></Button>
+    <Button variant="ghost" size="icon" aria-label="Excluir modelo"><Trash /></Button>
   </TooltipTrigger>
   <TooltipContent>Excluir</TooltipContent>
 </Tooltip>
@@ -91,7 +91,7 @@ const codigo = `import { Trash2 } from '@lucide/vue'
       <h2 id="ic-tamanho" class="text-xl font-semibold">Tamanho e cor</h2>
       <div class="grid gap-4 sm:grid-cols-3">
         <div v-for="t in tamanhos" :key="t.px" class="flex flex-col gap-3 rounded-lg border border-border bg-background p-5">
-          <Trash2 :class="t.classe" aria-hidden="true" />
+          <Trash :class="t.classe" aria-hidden="true" />
           <p class="font-semibold">{{ t.px }} px <code class="ml-1 rounded bg-muted px-1 font-mono text-xs">{{ t.classe }}</code></p>
           <p class="text-sm text-muted-foreground">{{ t.uso }}</p>
         </div>
@@ -172,10 +172,10 @@ const codigo = `import { Trash2 } from '@lucide/vue'
       </ul>
       <TooltipProvider>
         <div class="flex items-center gap-3 rounded-lg border border-border bg-background p-4">
-          <Button variant="destructive"><Trash2 aria-hidden="true" /> Excluir</Button>
+          <Button variant="destructive"><Trash aria-hidden="true" /> Excluir</Button>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="ghost" size="icon" aria-label="Excluir modelo"><Trash2 /></Button>
+              <Button variant="ghost" size="icon" aria-label="Excluir modelo"><Trash /></Button>
             </TooltipTrigger>
             <TooltipContent>Excluir</TooltipContent>
           </Tooltip>

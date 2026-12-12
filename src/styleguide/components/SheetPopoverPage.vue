@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Filter, Info } from '@lucide/vue'
+import { Funnel, Info } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -50,7 +50,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
     <template #exemplo>
       <div class="flex flex-wrap items-center gap-6">
         <Sheet>
-          <SheetTrigger as-child><Button variant="outline"><Filter /> Filtros</Button></SheetTrigger>
+          <SheetTrigger as-child><Button variant="outline"><Funnel /> Filtros</Button></SheetTrigger>
           <SheetContent side="right">
             <SheetHeader>
               <SheetTitle>Filtros</SheetTitle>

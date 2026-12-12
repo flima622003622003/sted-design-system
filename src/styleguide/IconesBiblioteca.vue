@@ -2,7 +2,7 @@
 // Fundamentos → Ícones, aba "Biblioteca completa": todos os ícones da Lucide instalada, com busca e cópia do import.
 // Os dados (icones-lucide.json, gerado por scripts/build-icones.mjs) só são baixados quando a aba é aberta.
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
-import { Check, CircleAlert, Copy, Icon, LoaderCircle, Search, TriangleAlert } from '@lucide/vue'
+import { Check, CircleExclamationPoint, Copy, Icon, LoaderCircle, Search, TriangleExclamationPoint } from '@lucide/vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -67,7 +67,7 @@ async function copiar(nome: string) {
 <template>
   <div class="flex flex-col gap-5">
     <Alert variant="warning">
-      <TriangleAlert aria-hidden="true" />
+      <TriangleExclamationPoint aria-hidden="true" />
       <AlertTitle>Antes de escolher aqui, veja o Padrão STED</AlertTitle>
       <AlertDescription>
         Se o conceito já está lá (excluir, editar, baixar…), use o ícone do padrão. Para um conceito novo que outros
@@ -93,7 +93,7 @@ async function copiar(nome: string) {
       <LoaderCircle class="size-4 animate-spin" aria-hidden="true" /> Carregando a biblioteca…
     </p>
     <Alert v-else-if="erro" variant="destructive">
-      <CircleAlert aria-hidden="true" />
+      <CircleExclamationPoint aria-hidden="true" />
       <AlertTitle>Não foi possível carregar a biblioteca</AlertTitle>
       <AlertDescription>Recarregue a página ou procure em
         <a href="https://lucide.dev/icons" target="_blank" rel="noopener" class="underline underline-offset-4">lucide.dev/icons<span class="sr-only"> (abre em nova aba)</span></a>.</AlertDescription>

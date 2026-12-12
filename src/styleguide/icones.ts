@@ -2,10 +2,10 @@
 // da tabela PrimeIcons → Lucide do guia de migração. Conceito novo: peça pela Governança.
 import type { Component } from 'vue'
 import {
-  ArrowLeft, ArrowRight, Bell, Building2, CalendarDays, ChevronDown, ChevronRight, CircleAlert, CircleCheck,
+  ArrowLeft, ArrowRight, Bell, BuildingComplex, CalendarDays, ChevronDown, ChevronRight, CircleExclamationPoint, CircleCheck,
   CircleQuestionMark, Clock, Copy, Download, EllipsisVertical, ExternalLink, Eye, FileText, Folder, Funnel, House,
   Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, Menu, Paperclip, Pencil, Phone, Plus, Printer, RefreshCw, Save,
-  Search, Settings, Share2, Trash2, TriangleAlert, Upload, User, Users, X,
+  Search, Settings, Share2, Trash, TriangleExclamationPoint, Upload, User, Users, X,
 } from '@lucide/vue'
 
 export interface IconeSted {
@@ -21,7 +21,7 @@ export interface IconeSted {
 export const iconesSted: IconeSted[] = [
   { grupo: 'Ações', conceito: 'Adicionar, novo', nome: 'Plus', icone: Plus, primeicons: 'pi-plus', termos: 'incluir criar mais' },
   { grupo: 'Ações', conceito: 'Editar', nome: 'Pencil', icone: Pencil, primeicons: 'pi-pencil', termos: 'alterar lápis' },
-  { grupo: 'Ações', conceito: 'Excluir', nome: 'Trash2', icone: Trash2, primeicons: 'pi-trash', termos: 'apagar remover lixeira' },
+  { grupo: 'Ações', conceito: 'Excluir', nome: 'Trash', icone: Trash, primeicons: 'pi-trash', termos: 'apagar remover lixeira' },
   { grupo: 'Ações', conceito: 'Salvar', nome: 'Save', icone: Save, primeicons: 'pi-save', termos: 'gravar disquete' },
   { grupo: 'Ações', conceito: 'Fechar, cancelar, remover da lista', nome: 'X', icone: X, primeicons: 'pi-times', termos: 'xis limpar' },
   { grupo: 'Ações', conceito: 'Buscar', nome: 'Search', icone: Search, primeicons: 'pi-search', termos: 'pesquisar lupa procurar' },
@@ -46,8 +46,8 @@ export const iconesSted: IconeSted[] = [
   { grupo: 'Navegação', conceito: 'Painel', nome: 'LayoutDashboard', icone: LayoutDashboard, primeicons: 'pi-th-large', termos: 'dashboard' },
   { grupo: 'Navegação', conceito: 'Abre em outro site', nome: 'ExternalLink', icone: ExternalLink, primeicons: 'pi-external-link', termos: 'link externo nova aba' },
   { grupo: 'Estados', conceito: 'Sucesso', nome: 'CircleCheck', icone: CircleCheck, primeicons: 'pi-check-circle', termos: 'ok concluído confirmado' },
-  { grupo: 'Estados', conceito: 'Erro', nome: 'CircleAlert', icone: CircleAlert, primeicons: 'pi-times-circle', termos: 'falha problema' },
-  { grupo: 'Estados', conceito: 'Atenção', nome: 'TriangleAlert', icone: TriangleAlert, primeicons: 'pi-exclamation-triangle', termos: 'alerta aviso cuidado' },
+  { grupo: 'Estados', conceito: 'Erro', nome: 'CircleExclamationPoint', icone: CircleExclamationPoint, primeicons: 'pi-times-circle', termos: 'falha problema' },
+  { grupo: 'Estados', conceito: 'Atenção', nome: 'TriangleExclamationPoint', icone: TriangleExclamationPoint, primeicons: 'pi-exclamation-triangle', termos: 'alerta aviso cuidado' },
   { grupo: 'Estados', conceito: 'Informação', nome: 'Info', icone: Info, primeicons: 'pi-info-circle', termos: 'saiba mais' },
   { grupo: 'Estados', conceito: 'Ajuda', nome: 'CircleQuestionMark', icone: CircleQuestionMark, primeicons: 'pi-question-circle', termos: 'dúvida interrogação' },
   { grupo: 'Estados', conceito: 'Pendente, prazo', nome: 'Clock', icone: Clock, primeicons: 'pi-clock', termos: 'relógio aguardando hora' },
@@ -60,6 +60,6 @@ export const iconesSted: IconeSted[] = [
   { grupo: 'Objetos', conceito: 'Data', nome: 'CalendarDays', icone: CalendarDays, primeicons: 'pi-calendar', termos: 'calendário dia agenda' },
   { grupo: 'Objetos', conceito: 'E-mail', nome: 'Mail', icone: Mail, primeicons: 'pi-envelope', termos: 'email envelope mensagem' },
   { grupo: 'Objetos', conceito: 'Telefone', nome: 'Phone', icone: Phone, primeicons: 'pi-phone', termos: 'contato' },
-  { grupo: 'Objetos', conceito: 'Unidade, órgão', nome: 'Building2', icone: Building2, primeicons: 'pi-building', termos: 'prédio setor' },
+  { grupo: 'Objetos', conceito: 'Unidade, órgão', nome: 'BuildingComplex', icone: BuildingComplex, primeicons: 'pi-building', termos: 'prédio setor' },
   { grupo: 'Objetos', conceito: 'Notificações', nome: 'Bell', icone: Bell, primeicons: 'pi-bell', termos: 'sino avisos' },
 ]

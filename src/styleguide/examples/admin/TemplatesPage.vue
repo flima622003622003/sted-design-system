@@ -2,7 +2,7 @@
 // Modelo "lista com cadastro": modelos de documento
 import type { ColumnDef } from '@tanstack/vue-table'
 import { h, ref } from 'vue'
-import { ListChecks, Pencil, Plus, Trash2 } from '@lucide/vue'
+import { ListChecks, Pencil, Plus, Trash } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -78,7 +78,7 @@ const columns: ColumnDef<Template>[] = [
       h('div', { class: 'flex justify-end gap-1' }, [
         acao('Editar', Pencil, () => editar(row.original)),
         acao('Campos', ListChecks, () => abrirMetadados(row.original)),
-        acao('Excluir', Trash2, () => pedirExclusao(row.original), true),
+        acao('Excluir', Trash, () => pedirExclusao(row.original), true),
       ]),
   },
 ]

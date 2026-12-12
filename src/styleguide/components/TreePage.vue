@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Building2, Users } from '@lucide/vue'
+import { BuildingComplex, Users } from '@lucide/vue'
 import { Tree, type NoArvore } from '@/components/sted/tree'
 import ComponentDoc from '../doc/ComponentDoc.vue'
 import CodeBlock from '../doc/CodeBlock.vue'
@@ -8,19 +8,19 @@ import DoDont from '../doc/DoDont.vue'
 
 const unidades: NoArvore[] = [
   {
-    id: 'reitoria', rotulo: 'Reitoria', icone: Building2,
+    id: 'reitoria', rotulo: 'Reitoria', icone: BuildingComplex,
     filhos: [
-      { id: 'prograd', rotulo: 'Pró-Reitoria de Ensino', icone: Building2, filhos: [
+      { id: 'prograd', rotulo: 'Pró-Reitoria de Ensino', icone: BuildingComplex, filhos: [
         { id: 'dae', rotulo: 'Departamento de Assuntos Educacionais', icone: Users, extra: '12' },
         { id: 'dcc', rotulo: 'Divisão de Currículos', icone: Users, extra: '5' },
       ] },
-      { id: 'proen', rotulo: 'Pró-Reitoria de Pesquisa', icone: Building2, filhos: [
+      { id: 'proen', rotulo: 'Pró-Reitoria de Pesquisa', icone: BuildingComplex, filhos: [
         { id: 'dp', rotulo: 'Departamento de Pesquisa', icone: Users, extra: '8' },
         { id: 'ce', rotulo: 'Comitê de Ética', icone: Users, extra: '3', desabilitado: true },
       ] },
     ],
   },
-  { id: 'sted', rotulo: 'STED', icone: Building2, filhos: [
+  { id: 'sted', rotulo: 'STED', icone: BuildingComplex, filhos: [
     { id: 'sistemas', rotulo: 'Coordenação de Sistemas', icone: Users, extra: '9' },
     { id: 'design', rotulo: 'Coordenação de Design', icone: Users, extra: '4' },
   ] },

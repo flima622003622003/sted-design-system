@@ -9,7 +9,7 @@
 // campo (FieldLabel for=id) dá nome a ele; Enter/Espaço abrem a janela de escolha. O botão visível é só para
 // o mouse. Recusas são anunciadas (role="alert").
 import { computed, onBeforeUnmount, ref, useId } from 'vue'
-import { CircleAlert, CircleCheck, FileText, RotateCcw, Upload, X } from '@lucide/vue'
+import { CircleExclamationPoint, CircleCheck, FileText, RotateCcw, Upload, X } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { ArquivoEnvio, ArquivoRecusado } from './types'
@@ -180,7 +180,7 @@ onBeforeUnmount(() => miniaturas.forEach((url) => URL.revokeObjectURL(url)))
 
     <div v-if="recusas.length" role="alert" class="flex flex-col gap-1">
       <p v-for="r in recusas" :key="r.file.name + r.motivo" class="flex items-start gap-1.5 text-sm text-destructive">
-        <CircleAlert class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <CircleExclamationPoint class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <span>{{ r.mensagem }}</span>
       </p>
     </div>
@@ -206,7 +206,7 @@ onBeforeUnmount(() => miniaturas.forEach((url) => URL.revokeObjectURL(url)))
               <CircleCheck class="size-3.5" aria-hidden="true" /> Enviado
             </span>
             <span v-else-if="item.status === 'erro'" class="flex items-center gap-1 text-destructive">
-              <CircleAlert class="size-3.5" aria-hidden="true" /> {{ item.erro ?? 'Não foi possível enviar' }}
+              <CircleExclamationPoint class="size-3.5" aria-hidden="true" /> {{ item.erro ?? 'Não foi possível enviar' }}
             </span>
           </span>
           <div

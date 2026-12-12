@@ -144,7 +144,7 @@ shadcn, é tree-shakeable e não depende de webfont. Os ícones do Figma têm eq
 | search | `Search` |
 | edit | `SquarePen` |
 | cogs | `Settings` |
-| trash-alt | `Trash2` |
+| trash-alt | `Trash` |
 | caret-down / chevron-down | `ChevronDown` |
 | angle-left / angle-right | `ChevronLeft` / `ChevronRight` |
 | times-circle | `CircleX` |
@@ -157,9 +157,9 @@ shadcn, é tree-shakeable e não depende de webfont. Os ícones do Figma têm eq
 | calendar | `Calendar` |
 | award | `Award` |
 | check | `Check` |
-| exclamation-triangle | `TriangleAlert` |
+| exclamation-triangle | `TriangleExclamationPoint` |
 | sign-out | `LogOut` |
-| question | `CircleHelp` |
+| question | `CircleQuestionMark` |
 | file | `File` |
 | list | `List` |
 | video | `Video` |

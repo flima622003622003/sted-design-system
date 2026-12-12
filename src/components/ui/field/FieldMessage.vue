@@ -5,7 +5,7 @@
 // - sempre ícone + texto: o estado nunca é indicado só pela cor
 // - warning: texto na cor normal; o amarelo não tem contraste como texto (DESIGN.md §1.4)
 import type { HTMLAttributes } from "vue"
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "@lucide/vue"
+import { CircleExclamationPoint, CircleCheck, Info, TriangleExclamationPoint } from "@lucide/vue"
 import { computed } from "vue"
 import { cn } from "@/lib/utils"
 
@@ -19,9 +19,9 @@ const props = withDefaults(defineProps<{
 })
 
 const config = {
-  error: { icon: CircleAlert, text: "text-destructive", iconColor: "" },
+  error: { icon: CircleExclamationPoint, text: "text-destructive", iconColor: "" },
   success: { icon: CircleCheck, text: "text-success", iconColor: "" },
-  warning: { icon: TriangleAlert, text: "text-foreground", iconColor: "text-warning-strong" },
+  warning: { icon: TriangleExclamationPoint, text: "text-foreground", iconColor: "text-warning-strong" },
   info: { icon: Info, text: "text-info", iconColor: "" },
 } satisfies Record<Variant, { icon: unknown, text: string, iconColor: string }>
 

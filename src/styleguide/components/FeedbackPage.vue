@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert, CircleCheck, CircleHelp, Info, TriangleAlert } from '@lucide/vue'
+import { CircleExclamationPoint, CircleCheck, CircleQuestionMark, Info, TriangleExclamationPoint } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -18,7 +18,7 @@ function salvarComPromise() {
 }
 
 const codigo = `<script setup lang="ts">
-import { CircleAlert } from '@lucide/vue'
+import { CircleExclamationPoint } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -33,14 +33,14 @@ toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Fa
   <Badge variant="success">Ativo</Badge>
 
   <Alert variant="destructive">
-    <CircleAlert />
+    <CircleExclamationPoint />
     <AlertTitle>Não foi possível salvar</AlertTitle>
     <AlertDescription>Verifique os campos destacados.</AlertDescription>
   </Alert>
 
   <Tooltip>
     <TooltipTrigger as-child>
-      <Button variant="ghost" size="icon" aria-label="Ajuda"><CircleHelp /></Button>
+      <Button variant="ghost" size="icon" aria-label="Ajuda"><CircleQuestionMark /></Button>
     </TooltipTrigger>
     <TooltipContent>Ajuda</TooltipContent>
   </Tooltip>
@@ -68,7 +68,7 @@ toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Fa
         </div>
         <div class="grid gap-3 md:grid-cols-2">
           <Alert variant="destructive">
-            <CircleAlert />
+            <CircleExclamationPoint />
             <AlertTitle>Não foi possível salvar</AlertTitle>
             <AlertDescription>Verifique os campos destacados e tente de novo.</AlertDescription>
           </Alert>
@@ -78,7 +78,7 @@ toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Fa
             <AlertDescription>Agora você já pode emitir o documento.</AlertDescription>
           </Alert>
           <Alert variant="warning">
-            <TriangleAlert />
+            <TriangleExclamationPoint />
             <AlertTitle>Prazo de entrega em 3 dias</AlertTitle>
             <AlertDescription>Envie a versão final até 15/03.</AlertDescription>
           </Alert>
@@ -95,7 +95,7 @@ toast.promise(enviar(), { loading: 'Enviando…', success: 'Enviado', error: 'Fa
           <Button variant="outline" @click="salvarComPromise">Com carregamento</Button>
           <Tooltip>
             <TooltipTrigger as-child>
-              <Button variant="outline" size="icon" aria-label="Ajuda sobre modelos de documento"><CircleHelp /></Button>
+              <Button variant="outline" size="icon" aria-label="Ajuda sobre modelos de documento"><CircleQuestionMark /></Button>
             </TooltipTrigger>
             <TooltipContent>Modelos definem a estrutura do documento</TooltipContent>
           </Tooltip>

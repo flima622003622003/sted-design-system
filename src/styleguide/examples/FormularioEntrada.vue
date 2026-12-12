@@ -7,7 +7,7 @@
 // Exemplo: qualquer usuário com a senha "exemplo123" entra.
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { CircleAlert, LogIn, UserRound } from '@lucide/vue'
+import { CircleExclamationPoint, LogIn, UserRound } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -62,7 +62,7 @@ const links = ['Sobre o sistema', 'Sobre a equipe', 'Tutoriais em vídeo']
   <div class="flex flex-col gap-6">
     <div ref="alerta" tabindex="-1" class="outline-none empty:hidden">
       <Alert v-if="falhas" variant="destructive" role="alert">
-        <CircleAlert />
+        <CircleExclamationPoint />
         <AlertTitle>Usuário ou senha incorretos</AlertTitle>
         <AlertDescription v-if="falhas >= 3">
           Já foram {{ falhas }} tentativas. Se esqueceu a senha, use “Esqueci minha senha”: depois de 5 tentativas o acesso é bloqueado por 15 minutos.

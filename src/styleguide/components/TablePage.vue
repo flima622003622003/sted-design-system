@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ColumnDef } from '@tanstack/vue-table'
 import { h, ref } from 'vue'
-import { Pencil, Plus, Settings, Trash2 } from '@lucide/vue'
+import { Pencil, Plus, Settings, Trash } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -72,7 +72,7 @@ const columns: ColumnDef<Modelo>[] = [
       h('div', { class: 'flex justify-end gap-1' }, [
         acao('Editar', row.original.nome, Pencil, () => toast.info('Abrir edição', { description: row.original.nome })),
         acao('Configurar campos', row.original.nome, Settings, () => toast.info('Abrir campos', { description: row.original.nome })),
-        acao('Excluir', row.original.nome, Trash2, () => remover(row.original), true),
+        acao('Excluir', row.original.nome, Trash, () => remover(row.original), true),
       ]),
   },
 ]

@@ -6,7 +6,7 @@
 // - Rascunho: salvo ao trocar de etapa e no botão; ao voltar, é recuperado com aviso e opção de descartar.
 // - Revisão antes de enviar, com "Alterar" levando à etapa certa; depois do envio, protocolo e próximos passos.
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
-import { Check, CircleAlert, Pencil, Save } from '@lucide/vue'
+import { Check, CircleExclamationPoint, Pencil, Save } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -290,7 +290,7 @@ const nomesArquivos = (l: ArquivoEnvio[]) => l.filter((a) => a.status === 'envia
           class="rounded-md border border-destructive/50 bg-destructive/5 p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-destructive/30"
         >
           <p class="flex items-center gap-2 text-sm font-semibold text-destructive">
-            <CircleAlert class="size-4" aria-hidden="true" />
+            <CircleExclamationPoint class="size-4" aria-hidden="true" />
             {{ errosAtuais.length === 1 ? 'Corrija 1 campo para continuar' : `Corrija ${errosAtuais.length} campos para continuar` }}
           </p>
           <ul class="mt-2 flex list-disc flex-col gap-1 pl-10 text-sm">

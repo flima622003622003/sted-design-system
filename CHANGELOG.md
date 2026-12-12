@@ -19,6 +19,10 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
   lucide.dev/icons), ao lado do **Padrão STED**, que continua sendo o primeiro a consultar. A lista é gerada por
   `npm run icones` (roda no dev e no build) e só é baixada quando a aba é aberta.
 - Style guide: trocar de aba (`?aba=`, `?lista=`) não leva mais a página para o topo.
+- Ícones com os nomes atuais da Lucide 1.89 no padrão e nos exemplos: `Trash2` → `Trash`, `CircleAlert` →
+  `CircleExclamationPoint`, `TriangleAlert` → `TriangleExclamationPoint`, `Building2` → `BuildingComplex` (e, nos
+  exemplos, `Bold`, `Link2`, `Unlink`, `MoreHorizontal`, `CircleHelp`, `Filter`, `FileQuestion`). O desenho é o mesmo.
+- `sted-verificar` avisa (sem falhar) quando um import de `@lucide/vue` usa nome antigo de ícone e diz o nome atual.
 
 ### Componentes
 - Formulários: Input, Textarea, Select, InputGroup, Field (com `FieldLabel required` e `FieldMessage` de erro,

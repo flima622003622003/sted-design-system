@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Bold, Italic, LayoutGrid, List, Underline } from '@lucide/vue'
+import { LetterB, Italic, LayoutGrid, List, Underline } from '@lucide/vue'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import ComponentDoc from '../doc/ComponentDoc.vue'
 import CodeBlock from '../doc/CodeBlock.vue'
@@ -61,7 +61,7 @@ const turno = ref('manha')
         <div class="flex flex-col gap-2">
           <span id="tg-formato" class="text-sm font-medium">Formatação (vários)</span>
           <ToggleGroup v-model="formato" type="multiple" aria-labelledby="tg-formato">
-            <ToggleGroupItem value="negrito" aria-label="Negrito"><Bold /></ToggleGroupItem>
+            <ToggleGroupItem value="negrito" aria-label="Negrito"><LetterB /></ToggleGroupItem>
             <ToggleGroupItem value="italico" aria-label="Itálico"><Italic /></ToggleGroupItem>
             <ToggleGroupItem value="sublinhado" aria-label="Sublinhado"><Underline /></ToggleGroupItem>
           </ToggleGroup>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CircleAlert, CircleCheck, Info, Save, Search, Trash2, TriangleAlert } from '@lucide/vue'
+import { CircleExclamationPoint, CircleCheck, Info, Save, Search, Trash, TriangleExclamationPoint } from '@lucide/vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -195,7 +195,7 @@ const radio = ref('interno')
             <Button variant="secondary">Secondary</Button>
             <Button variant="ghost">Ghost</Button>
             <Button variant="link">Link</Button>
-            <Button variant="destructive"><Trash2 /> Excluir</Button>
+            <Button variant="destructive"><Trash /> Excluir</Button>
             <Button disabled>Desabilitado</Button>
             <Button size="icon" variant="outline" aria-label="Buscar"><Search /></Button>
           </CardContent>
@@ -223,7 +223,7 @@ const radio = ref('interno')
               <AlertDescription>Mensagem neutra.</AlertDescription>
             </Alert>
             <Alert variant="destructive">
-              <CircleAlert />
+              <CircleExclamationPoint />
               <AlertTitle>Não foi possível salvar</AlertTitle>
               <AlertDescription>Verifique os campos destacados e tente de novo.</AlertDescription>
             </Alert>
@@ -233,7 +233,7 @@ const radio = ref('interno')
               <AlertDescription>As alterações já estão disponíveis para os usuários.</AlertDescription>
             </Alert>
             <Alert variant="warning">
-              <TriangleAlert />
+              <TriangleExclamationPoint />
               <AlertTitle>Cadastro com pendências</AlertTitle>
               <AlertDescription>Ainda faltam documentos para concluir o cadastro.</AlertDescription>
             </Alert>

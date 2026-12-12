@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Modelo "painel de indicadores"
-import { BookOpenText, CalendarClock, CircleCheck, TriangleAlert } from '@lucide/vue'
+import { BookOpenText, CalendarClock, CircleCheck, TriangleExclamationPoint } from '@lucide/vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -24,11 +24,11 @@ const proximas = [
     <StatCard label="Solicitações em andamento" value="47" hint="8 aguardando análise" :icon="BookOpenText" />
     <StatCard label="Reuniões este mês" value="12" hint="3 sem pauta definida" :icon="CalendarClock" />
     <StatCard label="Concluídas no semestre" value="31" hint="Tempo médio 4 dias" :icon="CircleCheck" />
-    <StatCard label="Prazos vencidos" value="2" hint="Avisar os responsáveis" :icon="TriangleAlert" />
+    <StatCard label="Prazos vencidos" value="2" hint="Avisar os responsáveis" :icon="TriangleExclamationPoint" />
   </div>
 
   <Alert variant="warning">
-    <TriangleAlert />
+    <TriangleExclamationPoint />
     <AlertTitle>2 solicitações passaram do prazo</AlertTitle>
     <AlertDescription>Os responsáveis já foram notificados por e-mail.</AlertDescription>
   </Alert>

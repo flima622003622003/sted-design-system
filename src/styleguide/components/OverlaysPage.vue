@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Copy, Ellipsis, Pencil, Settings, Trash2 } from '@lucide/vue'
+import { Copy, Ellipsis, Pencil, Settings, Trash } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -102,7 +102,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
         </Dialog>
 
         <AlertDialog>
-          <AlertDialogTrigger as-child><Button variant="destructive"><Trash2 /> Excluir modelo</Button></AlertDialogTrigger>
+          <AlertDialogTrigger as-child><Button variant="destructive"><Trash /> Excluir modelo</Button></AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir o modelo “Declaração de vínculo”?</AlertDialogTitle>
@@ -126,7 +126,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
             <DropdownMenuItem @select="toast.info('Modelo duplicado')"><Copy /> Duplicar</DropdownMenuItem>
             <DropdownMenuItem @select="toast.info('Abrir campos')"><Settings /> Configurar campos</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" @select="toast.success('Modelo excluído')"><Trash2 /> Excluir</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive" @select="toast.success('Modelo excluído')"><Trash /> Excluir</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

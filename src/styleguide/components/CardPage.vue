@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MoreHorizontal } from '@lucide/vue'
+import { Ellipsis } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -17,7 +17,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
     <CardHeader>
       <CardTitle>Edital 12/2026</CardTitle>
       <CardDescription>Seleção de tutores a distância</CardDescription>
-      <CardAction><Button variant="ghost" size="icon-sm" aria-label="Mais ações"><MoreHorizontal /></Button></CardAction>
+      <CardAction><Button variant="ghost" size="icon-sm" aria-label="Mais ações"><Ellipsis /></Button></CardAction>
     </CardHeader>
     <CardContent>Inscrições até 20 de março.</CardContent>
     <CardFooter class="justify-end"><Button variant="outline">Ver edital</Button></CardFooter>
@@ -39,7 +39,7 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
           <CardHeader>
             <CardTitle>Edital 12/2026</CardTitle>
             <CardDescription>Seleção de tutores a distância</CardDescription>
-            <CardAction><Button variant="ghost" size="icon-sm" aria-label="Mais ações do edital 12/2026"><MoreHorizontal /></Button></CardAction>
+            <CardAction><Button variant="ghost" size="icon-sm" aria-label="Mais ações do edital 12/2026"><Ellipsis /></Button></CardAction>
           </CardHeader>
           <CardContent class="flex flex-col gap-2 text-sm">
             <div><Badge variant="secondary">Inscrições abertas</Badge></div>

@@ -10,7 +10,7 @@ import { EditorContent, useEditor } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import { CharacterCount, Placeholder } from '@tiptap/extensions'
 import {
-  Bold, Heading2, Heading3, Italic, Link2, List, ListOrdered, Quote, Redo2, Underline, Undo2, Unlink,
+  LetterB, Heading2, Heading3, Italic, LinkHorizontal, List, ListOrdered, Quote, Redo2, Underline, Undo2, LinkBroken,
 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -76,7 +76,7 @@ const grupos = computed<Acao[][]>(() => {
   const e = editor.value
   if (!e) return []
   const texto: Acao[] = [
-    { rotulo: 'Negrito', icone: Bold, ativo: () => e.isActive('bold'), executar: () => cadeia().toggleBold().run() },
+    { rotulo: 'Negrito', icone: LetterB, ativo: () => e.isActive('bold'), executar: () => cadeia().toggleBold().run() },
     { rotulo: 'Itálico', icone: Italic, ativo: () => e.isActive('italic'), executar: () => cadeia().toggleItalic().run() },
     { rotulo: 'Sublinhado', icone: Underline, ativo: () => e.isActive('underline'), executar: () => cadeia().toggleUnderline().run() },
   ]
@@ -163,7 +163,7 @@ function aplicarLink() {
               :disabled="disabled"
               :class="editor.isActive('link') ? 'bg-accent text-accent-foreground' : ''"
             >
-              <Link2 />
+              <LinkHorizontal />
             </Button>
           </PopoverTrigger>
           <PopoverContent class="w-80" align="start">
@@ -178,7 +178,7 @@ function aplicarLink() {
                   size="sm"
                   @click="endereco = ''; aplicarLink()"
                 >
-                  <Unlink /> Remover link
+                  <LinkBroken /> Remover link
                 </Button>
                 <Button type="submit" size="sm">Aplicar</Button>
               </div>

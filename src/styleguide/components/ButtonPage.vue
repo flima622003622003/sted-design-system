@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Download, Plus, Trash2, Pencil } from '@lucide/vue'
+import { Download, Plus, Trash, Pencil } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -59,7 +59,7 @@ import { Spinner } from '@/components/ui/spinner'
           <Button variant="outline"><Download /> Exportar</Button>
           <Button variant="secondary">Secundário</Button>
           <Button variant="ghost">Fantasma</Button>
-          <Button variant="destructive"><Trash2 /> Excluir</Button>
+          <Button variant="destructive"><Trash /> Excluir</Button>
           <Button variant="link">Ver detalhes</Button>
         </div>
         <div class="flex flex-wrap items-center gap-3">

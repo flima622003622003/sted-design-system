@@ -6,9 +6,10 @@
   "description": "STED Design System — base shadcn-vue",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "dev": "npm run tokens && vite",
-    "build": "npm run tokens && npm run verificar && vue-tsc -b && vite build",
+    "dev": "npm run tokens && npm run icones && vite",
+    "build": "npm run tokens && npm run icones && npm run verificar && vue-tsc -b && vite build",
     "preview": "vite preview",
+    "icones": "node scripts/build-icones.mjs",
     "registry": "npm run tokens && node scripts/build-registry.mjs && npx --yes shadcn-vue@2.9.0 build",
     "publicar": "npm run tokens && node scripts/build-registry.mjs --prod && npx --yes shadcn-vue@2.9.0 build && npm run build",
     "verificar": "node registry/sted-verificar.mjs src",

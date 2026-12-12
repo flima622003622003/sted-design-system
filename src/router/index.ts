@@ -93,5 +93,11 @@ export const router = createRouter({
       ],
     },
   ],
-  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 80, behavior: 'smooth' } : { top: 0 }),
+  scrollBehavior: (to, from, salva) => {
+    if (salva) return salva
+    if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
+    // mesma página, só a aba mudou (?aba=, ?lista=): não pula para o topo
+    if (to.path === from.path) return false
+    return { top: 0 }
+  },
 })

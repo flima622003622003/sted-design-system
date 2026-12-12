@@ -13,3 +13,6 @@ registry.json
 .impeccable/
 public/versao.json
 a11y-relatorio.json
+
+# gerado por npm run icones
+src/styleguide/icones-lucide.json

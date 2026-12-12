@@ -15,6 +15,10 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Tokens de cor da STED no padrão do shadcn-vue (`primary`, `destructive`, `muted`…) e os extras `success`,
   `warning`, `warning-strong` e `info`; contraste conferido (página Fundamentos).
 - Fonte Rawline (300 a 700, com itálico); raio padrão `0.625rem`.
+- Ícones: aba **Biblioteca completa** com todos os ícones da Lucide instalada (busca, cópia do `import`, link para
+  lucide.dev/icons), ao lado do **Padrão STED**, que continua sendo o primeiro a consultar. A lista é gerada por
+  `npm run icones` (roda no dev e no build) e só é baixada quando a aba é aberta.
+- Style guide: trocar de aba (`?aba=`, `?lista=`) não leva mais a página para o topo.
 
 ### Componentes
 - Formulários: Input, Textarea, Select, InputGroup, Field (com `FieldLabel required` e `FieldMessage` de erro,

@@ -1,13 +1,24 @@
 <script setup lang="ts">
 // Fundamentos → Ícones: biblioteca, tamanhos, cor, acessibilidade e os ícones padrão de cada conceito.
-import { computed, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Check, Copy, Search, Trash2 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import CodeBlock from './doc/CodeBlock.vue'
 import DoDont from './doc/DoDont.vue'
 import { iconesSted } from './icones'
+
+// A biblioteca completa (~2.000 ícones) só é baixada quando a aba é aberta. A aba fica no endereço (?lista=todos).
+const IconesBiblioteca = defineAsyncComponent(() => import('./IconesBiblioteca.vue'))
+const route = useRoute()
+const router = useRouter()
+const lista = computed({
+  get: () => (route.query.lista === 'todos' ? 'todos' : 'padrao'),
+  set: (v: string) => router.replace({ query: { ...route.query, lista: v === 'todos' ? 'todos' : undefined } }),
+})
 
 const busca = ref('')
 const normalizar = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
@@ -68,9 +79,11 @@ const codigo = `import { Trash2 } from '@lucide/vue'
       <p class="max-w-3xl">
         Lucide (<code class="rounded bg-muted px-1 font-mono text-sm">@lucide/vue</code>), já instalada com o DS:
         traço de 2 px, cantos arredondados, desenho que combina com a fonte Rawline. Não misture com PrimeIcons,
-        Font Awesome ou ícones baixados avulsos. Precisa de um ícone que não está na lista abaixo? Procure em
-        <a href="https://lucide.dev/icons" target="_blank" rel="noopener" class="text-primary underline underline-offset-4">lucide.dev/icons<span class="sr-only"> (abre em nova aba)</span></a>
-        e, se for um conceito que outros sistemas também vão usar, peça a inclusão na lista (Contribuir).
+        Font Awesome ou ícones baixados avulsos. Primeiro procure no <strong>Padrão STED</strong>; se o conceito não
+        estiver lá, a aba <strong>Biblioteca completa</strong> mostra todos os ícones da Lucide (também em
+        <a href="https://lucide.dev/icons" target="_blank" rel="noopener" class="text-primary underline underline-offset-4">lucide.dev/icons<span class="sr-only"> (abre em nova aba)</span></a>,
+        com busca por categoria). Se for um conceito
+        que outros sistemas também vão usar, peça a inclusão no padrão (Contribuir).
       </p>
     </section>
 
@@ -104,11 +117,15 @@ const codigo = `import { Trash2 } from '@lucide/vue'
     </section>
 
     <section class="flex flex-col gap-5" aria-labelledby="ic-lista">
+      <h2 id="ic-lista" class="text-xl font-semibold">Lista de ícones</h2>
+      <Tabs v-model="lista" class="gap-6">
+        <TabsList class="w-full justify-start sm:w-auto">
+          <TabsTrigger value="padrao">Padrão STED ({{ iconesSted.length }})</TabsTrigger>
+          <TabsTrigger value="todos">Biblioteca completa</TabsTrigger>
+        </TabsList>
+        <TabsContent value="padrao" class="flex flex-col gap-5">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="ic-lista" class="text-xl font-semibold">Ícones padrão</h2>
-          <p class="text-sm text-muted-foreground">Clique para copiar o nome do componente.</p>
-        </div>
+        <p class="text-sm text-muted-foreground">Um ícone para cada conceito: use estes. Clique para copiar o nome do componente.</p>
         <InputGroup class="w-full sm:w-72">
           <InputGroupInput v-model="busca" type="search" placeholder="Buscar: lixeira, calendário, pi-trash…" aria-label="Buscar ícone" />
           <InputGroupAddon><Search /></InputGroupAddon>
@@ -139,6 +156,11 @@ const codigo = `import { Trash2 } from '@lucide/vue'
           </li>
         </ul>
       </div>
+        </TabsContent>
+        <TabsContent value="todos">
+          <IconesBiblioteca />
+        </TabsContent>
+      </Tabs>
     </section>
 
     <section class="flex flex-col gap-4" aria-labelledby="ic-acessibilidade">
@@ -164,7 +186,7 @@ const codigo = `import { Trash2 } from '@lucide/vue'
 
     <section class="flex flex-col gap-4" aria-labelledby="ic-primeicons">
       <h2 id="ic-primeicons" class="text-xl font-semibold">Sistemas em PrimeVue: PrimeIcons → Lucide</h2>
-      <p class="max-w-3xl">Ao migrar uma tela, troque cada <code class="rounded bg-muted px-1 font-mono text-sm">pi pi-*</code> pelo ícone da lista. A busca acima também aceita o nome do PrimeIcons.</p>
+      <p class="max-w-3xl">Ao migrar uma tela, troque cada <code class="rounded bg-muted px-1 font-mono text-sm">pi pi-*</code> pelo ícone da lista. A busca do Padrão STED também aceita o nome do PrimeIcons.</p>
       <div class="overflow-x-auto rounded-lg border border-border bg-background">
         <table class="w-full text-sm">
           <thead class="bg-muted text-left">

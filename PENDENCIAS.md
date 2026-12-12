@@ -12,6 +12,10 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Canal de avisos** das versões (grupo, e-mail, página no Docmost…).
 - [ ] **Versão da primeira publicação**: recomendação de sair como `1.0.0`.
 - [ ] **Docmost**: criar a página "Design System STED" com links para o style guide (sem copiar o conteúdo).
+- [ ] **Nomes de 4 ícones do padrão** (desde a Lucide 1.89 viraram nomes antigos, que ainda funcionam):
+      `Trash2` → `Trash`, `CircleAlert` → `CircleExclamationPoint`, `TriangleAlert` → `TriangleExclamationPoint`,
+      `Building2` → `BuildingComplex`. Decidir se o padrão passa a usar os nomes novos (`src/styleguide/icones.ts`
+      e tabela PrimeIcons do guia de migração) antes que uma versão futura da Lucide remova os antigos.
 - [ ] **Lista dos sistemas** que vão adotar o DS (nome, novo, PrimeVue, PHP ou Laravel, equipe), para planejar a migração.
 - [ ] **DS para sistemas em PHP e Laravel** (adiado, aguardando decisão). Proposta em três camadas:
       1. `sted.css`: tokens, fonte e classes de componente (`.sted-btn`, `.sted-input`, `.sted-card`…), gerado dos

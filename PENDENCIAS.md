@@ -28,6 +28,13 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 > **Em espera (decisão de 2026-12-11):** Landing page, fundamentos sem página, componentes que faltam e tema escuro
 > ficam para depois. Não implementar até novo pedido.
 
+- [ ] **AdminLayout sem vue-router** (achado na migração do Tutoria UAB, 2026-12-11): `AppSidebar` usa `useRoute` e
+      `RouterLink`, então não funciona em sistema de várias páginas (Laravel + Blade, cada tela com sua URL). Proposta:
+      prop opcional de item ativo vindo do servidor (`item.ativo`) e link comum (`<a href>`) quando não houver
+      vue-router; também não renderizar o próprio `<main id="conteudo">` quando a página já tiver um. Até lá, o Tutoria
+      usa uma casca com as mesmas peças (`resources/js/CascaSted.vue` na cópia `ava-tutoria-ds`).
+- [ ] **Popover fora do sistema-modelo**: o componente existe no DS, mas o `sistema-modelo` não o traz; quem copia
+      do modelo fica sem ele (aconteceu no Tutoria).
 - [ ] **Próximos modelos de tela** (ordem combinada em 2026-12-11): falta só a Landing page (só se houver
       portal público). Feitos: fundamentos Espaçamento, Grid e Superfícies; Tela de detalhe com DataList e Timeline;
       Configurações e perfil; Formulário em etapas; Login e páginas de erro.
@@ -46,6 +53,11 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 - [ ] **Usuário-robô** no servidor git (cria branch e pedido de mudança nos sistemas): pedir à infraestrutura.
 - [ ] **Testar o robô num sistema PrimeVue real** da STED (testado só num projeto mínimo de teste).
 - [ ] **Testar a configuração do nginx** no servidor real (comandos de conferência em `deploy/PUBLICACAO.md`).
+- [ ] **Tema escuro do DS (v0.2)** — pedido pelo Tutoria UAB (2026-12-11): sem ele, a cópia `ava-tutoria-ds` fica só
+      no claro (botão de tema escondido, `ESCURO_DISPONIVEL = false` em `partials/tema.blade.php`). Passos: tokens
+      escuros de todas as cores de uso (inclusive sidebar) no gerador de tokens; contraste conferido pelo script de
+      a11y nos dois temas; logo para fundo escuro (base possível: `marca-sted-escura.png` do Tutoria, decisão do
+      usuário); paleta dos gráficos no escuro; botão de tema no style guide. Depois, ligar de volta no Tutoria.
 - [ ] **Logo da STED para fundo escuro**: não existe na pasta da marca; necessário antes de um tema escuro.
 - [ ] **Tema escuro**: preparado (`.dark`), mas sem cores definidas.
 - [ ] **Componentes de prioridade baixa**: slider, carrossel, menu de contexto, barra de menus (entram por pedido).

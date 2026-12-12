@@ -4,6 +4,7 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { StedLogo } from '@/components/sted/brand'
 import FormularioEntrada from './FormularioEntrada.vue'
+import ControlesDoModelo from './ControlesDoModelo.vue'
 
 const tituloAnterior = document.title
 onMounted(() => (document.title = 'Entrar · Sistema de exemplo'))
@@ -28,4 +29,5 @@ onBeforeUnmount(() => (document.title = tituloAnterior))
       </div>
     </main>
   </div>
+  <ControlesDoModelo flutuante />
 </template>

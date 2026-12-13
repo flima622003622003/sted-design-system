@@ -34,6 +34,8 @@ Primeira versão, antes da publicação em `ds.sted.ufma.br`.
 - Novos: `FileUpload` (envio de arquivo), `DatePicker` (seletor de data), `TextEditor` (editor de texto),
   `Tree` (árvore), `MaskedInput` (CPF, CNPJ, telefone, CEP, com validação), `Autocomplete` (busca em lista),
   `MultiSelect` (seleção múltipla), `NumberField` (campo numérico), `Progress`, `Accordion`, `Empty` (estado vazio).
+- `Autocomplete` e `MultiSelect`: a lista aberta cresce até caber o nome da opção (até 24rem, sem passar da tela),
+  em vez de ficar presa à largura do campo; num campo estreito, como numa coluna de tabela, o nome não sai mais cortado.
 - Gráficos (`BarChart`, `LineChart`, `DonutChart`) com os dados também em tabela; nova paleta `chart-1…5`, validada
   para daltonismo, que não repete as cores de status.
 - `DateRangePicker` (período), `TimePicker` (hora), `ToggleGroup` (grupo de alternância), `CommandPalette` (busca Ctrl+K).

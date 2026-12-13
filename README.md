@@ -9,7 +9,7 @@ Como o DS evolui (pedidos, versões, publicação): [`GOVERNANCA.md`](GOVERNANCA
 
 ```bash
 npm install
-npm run dev        # gera os tokens e abre o style guide em http://localhost:5173/styleguide
+npm run dev        # gera os tokens e abre o style guide em http://localhost:5180/styleguide
 npm run build      # tokens + verificador de cores + checagem de tipos + build
 npm run verificar  # só o verificador de cores fixas
 ```

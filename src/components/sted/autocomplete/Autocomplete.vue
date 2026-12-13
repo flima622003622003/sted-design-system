@@ -94,7 +94,7 @@ function aoDigitar(v: string) {
       <ComboboxContent
         position="popper"
         :side-offset="4"
-        class="z-50 max-h-72 w-(--reka-combobox-trigger-width) overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=open]:fade-in-0"
+        class="z-50 max-h-72 w-max min-w-(--reka-combobox-trigger-width) max-w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=open]:fade-in-0"
       >
         <ComboboxViewport class="max-h-72 overflow-y-auto p-1">
           <ComboboxEmpty class="px-2 py-3 text-center text-sm text-muted-foreground">

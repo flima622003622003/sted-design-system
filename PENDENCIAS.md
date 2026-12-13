@@ -28,6 +28,18 @@ Lista viva: atualizada a cada passo. Marque `[x]` quando resolver e anote a data
 
 ## Técnicas (comigo, quando houver o que falta)
 
+- [ ] **Catálogo dos componentes para o sistema PRD** (decidido em 2026-12-13, **adiado**: não fazer até novo pedido).
+      O fluxo de telas do sistema PRD (`D:\STED\prd-prototipo`) tem hoje uma lista fixa, copiada de
+      `src/styleguide/navigation.ts`; componente novo no DS não aparece lá sozinho. Combinado:
+      1. publicar `catalogo.json` ao lado do `versao.json`, gerado a cada `dev`/`build` a partir do `navigation.ts`
+         (como os ícones): versão do DS e, por componente, grupo, nome, identificador (o slug da página) e link;
+      2. **o formato de esboço é definido no DS** (recomendado): forma (campo, botão, tabela…), rótulo e tamanho
+         iniciais de cada componente; entra no checklist de "componente novo" da governança;
+      3. versão MENOR (0.2.0), porque só acrescenta.
+      Do lado do PRD: ler o catálogo (com cópia local se o DS estiver fora do ar), componente sem formato entra como
+      caixa genérica, removido do DS vira pendência no esboço, cada versão do fluxo guarda a versão do DS usada; e
+      proposta de mudança na RN-22 do PRD do sistema PRD (`D:\STED\prds\prd`, dúvida D-27).
+
 > **Em espera (decisão de 2026-12-11):** Landing page, fundamentos sem página, componentes que faltam e tema escuro
 > ficam para depois. Não implementar até novo pedido.
 

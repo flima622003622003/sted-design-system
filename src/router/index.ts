@@ -3,7 +3,7 @@ import StyleguideLayout from '@/styleguide/StyleguideLayout.vue'
 import { enderecoDaAncora } from '@/styleguide/guia'
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/styleguide' },
     // Entrada e sistema fora do ar: tela cheia, sem a estrutura do sistema
